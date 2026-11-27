@@ -1,4 +1,4 @@
-# `JobsSh.sh`
+# `JobsCommand@Sh`
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
@@ -51,7 +51,7 @@
 
 ```ini
 [submodule "JobsSh.sh"]
-    path = JobsSh.sh
+    path = JobsCommand@Sh
     url = ../JobsSh.git
     branch = main
 ```
@@ -65,19 +65,19 @@
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">双平台入口</span><!-- jobs-toc:heading-end -->
 
-原脚本包和资源位于[MacOS](./MacOS/README.md)；Windows对照实现位于[WindowsOS](./WindowsOS/README.md)，使用PowerShell 5.1+与可双击CMD。Apple模拟器、Xcode与macOS专属权限工具保留在MacOS。Windows安装、服务和配置变更均先说明目标并按提示确认，实际平台验收状态见Windows说明。
+原脚本包和资源位于[MacOS](./Sh@MacOS/README.md)；Windows对照实现位于[WindowsOS](./Sh@WindowsOS/README.md)，使用PowerShell 5.1+与可双击CMD。Apple模拟器、Xcode与macOS专属权限工具保留在MacOS。Windows安装、服务和配置变更均先说明目标并按提示确认，实际平台验收状态见Windows说明。
 
 ## 一、<span id="repository-layout">目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 下面按平台目录与 MacOS 保留包列出真实文件与目录；包内主脚本由下方完整名称直接进入。
 
 ```text
-JobsSh.sh/
-├── MacOS/  # 原脚本包、资源与分类链接
-├── WindowsOS/  # PowerShell 5.1+ 与双击 CMD
+JobsCommand@Sh/
+├── Sh@MacOS/  # 原脚本包、资源与分类链接
+├── Sh@WindowsOS/  # PowerShell 5.1+ 与双击 CMD
 └── README.md
 
-MacOS/
+Sh@MacOS/
 ├── Mysql.sh/  # 4 个入口
 ├── icon.png
 ├── 【MacOS】Apache.sh/
@@ -103,7 +103,7 @@ MacOS/
 
 MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` 计数，分类链接不重复计入（2026-10-22）。下方列出实际职责和执行顺序；配套 README 说明参数、风险和恢复方式。静态检查与隔离假命令验证不代表真实安装或服务启动已经验收。
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">[【MacOS】JobsSql.sh](<./MacOS/Mysql.sh/【MacOS】JobsSql.sh/【MacOS】JobsSql.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-5" data-jobs-toc="v2">[【MacOS】JobsSql.sh](<./Sh@MacOS/Mysql.sh/【MacOS】JobsSql.sh/【MacOS】JobsSql.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 按实际安装状态检查、安装或升级 Homebrew [**MySQL**](https://www.mysql.com/)，保留现有数据库与认证配置。
 
@@ -111,7 +111,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 选择已有 MySQL 公式或安装当前 `mysql`；升级先确认，失败停止。
 - 显示安装信息，按选择启动或重启服务，并可进入交互登录；不持久开启 `skip-grant-tables`。
 
-### <span id="jobs-toc-heading-6" data-jobs-toc="v2">[【MacOS】修改Mysql的配置文件：my.cnf【修改后再运行】.sh](<./MacOS/Mysql.sh/【MacOS】修改Mysql的配置文件：my.cnf【修改后再运行】.sh/【MacOS】修改Mysql的配置文件：my.cnf【修改后再运行】.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">[【MacOS】修改Mysql的配置文件：my.cnf【修改后再运行】.sh](<./Sh@MacOS/Mysql.sh/【MacOS】修改Mysql的配置文件：my.cnf【修改后再运行】.sh/【MacOS】修改Mysql的配置文件：my.cnf【修改后再运行】.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 编辑、验证并备份应用 Homebrew MySQL 的配置文件。
 
@@ -119,7 +119,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 在临时副本编辑，并使用当前 MySQL 校验配置；精确输入 `YES` 后才备份应用。
 - 可选重启验证；失败恢复原配置与服务状态，日志保留备份位置。
 
-### <span id="jobs-toc-heading-7" data-jobs-toc="v2">[【MacOS】删除brew-MySql数据库并重置密码为空.sh](<./MacOS/Mysql.sh/【MacOS】删除brew-MySql数据库并重置密码为空.sh/【MacOS】删除brew-MySql数据库并重置密码为空.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">[【MacOS】删除brew-MySql数据库并重置密码为空.sh](<./Sh@MacOS/Mysql.sh/【MacOS】删除brew-MySql数据库并重置密码为空.sh/【MacOS】删除brew-MySql数据库并重置密码为空.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 保留旧数据目录后重建本机 MySQL，实连验证 root 空密码。
 
@@ -127,7 +127,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 精确输入 `YES` 后停止服务，将旧数据整目录移到唯一备份位置，再初始化新数据。
 - 启动后使用本地 socket 验证 root 空密码及数据目录；失败恢复旧目录，成功后保留旧数据备份。
 
-### <span id="jobs-toc-heading-8" data-jobs-toc="v2">[【MacOS】完全删除以brew方式安装的Mysql.sh](<./MacOS/Mysql.sh/【MacOS】完全删除以brew方式安装的Mysql.sh/【MacOS】完全删除以brew方式安装的Mysql.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">[【MacOS】完全删除以brew方式安装的Mysql.sh](<./Sh@MacOS/Mysql.sh/【MacOS】完全删除以brew方式安装的Mysql.sh/【MacOS】完全删除以brew方式安装的Mysql.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 卸载选定 Homebrew MySQL，并独立选择是否删除默认数据目录。
 
@@ -135,7 +135,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 精确输入 `YES` 后才停止并卸载所选版本。
 - 数据删除另需一次精确 `YES`，并重新检查其它版本、运行进程与目录边界；回车保留数据。
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">[【MacOS】GoProject.sh](<./MacOS/【MacOS】GoProject.sh/【MacOS】GoProject.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-9" data-jobs-toc="v2">[【MacOS】GoProject.sh](<./Sh@MacOS/【MacOS】GoProject.sh/【MacOS】GoProject.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 创建 [**Go**](https://go.dev/) module 与 [**Gin**](https://gin-gonic.com/) 示例，按选择下载依赖、校验和运行。
 
@@ -143,7 +143,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 输入父目录、工程名、module 和源码名，拒绝已有目标，生成 `/ping` 模板与环境说明。
 - 先可选 `go mod tidy` 和 `go test`，成功后才可选择前台运行；可选打开已有编辑器，不改 GOPATH。
 
-### <span id="jobs-toc-heading-10" data-jobs-toc="v2">[【MacOS】HEIC2Jpg.sh](<./MacOS/【MacOS】HEIC2Jpg.sh/【MacOS】HEIC2Jpg.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-10" data-jobs-toc="v2">[【MacOS】HEIC2Jpg.sh](<./Sh@MacOS/【MacOS】HEIC2Jpg.sh/【MacOS】HEIC2Jpg.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 将一个或多个目录中的 HEIC 转成 JPEG，保留原图与已有目标。
 
@@ -151,7 +151,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 仅处理第一层 HEIC，用 NUL 清单兼容中文、空格、换行文件名。
 - 临时转换成功后发布新 JPEG；已存在则跳过，输出汇总并保留失败状态。
 
-### <span id="jobs-toc-heading-11" data-jobs-toc="v2">[【MacOS】Java的环境配置.sh](<./MacOS/【MacOS】Java的环境配置.sh/【MacOS】Java的环境配置.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-11" data-jobs-toc="v2">[【MacOS】Java的环境配置.sh](<./Sh@MacOS/【MacOS】Java的环境配置.sh/【MacOS】Java的环境配置.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 检测并选择安装 [**OpenJDK**](https://openjdk.org/)，按确认配置 [**Java**](https://www.java.com/) 环境。
 
@@ -159,7 +159,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 从实际可用公式选择 JDK 主版本，按健康状态安装、升级或修复并复检。
 - 只有精确输入 `YES` 才备份并写入当前用户 Shell 的 Java 受控配置块，当前进程同步生效。
 
-### <span id="jobs-toc-heading-12" data-jobs-toc="v2">[【MacOS】PhpApacheConfig.sh](<./MacOS/【MacOS】PhpApacheConfig.sh/【MacOS】PhpApacheConfig.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">[【MacOS】PhpApacheConfig.sh](<./Sh@MacOS/【MacOS】PhpApacheConfig.sh/【MacOS】PhpApacheConfig.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 通过 Homebrew 准备 [**PHP**](https://www.php.net/) 与 [**Apache HTTP Server**](https://httpd.apache.org/)，验证配置后管理服务。
 
@@ -167,7 +167,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 检查原配置，再构造并验证 PHP 模块受控块；精确 `YES` 后备份写入，失败恢复。
 - 另经 `YES` 确认才启动或重启用户 Apache 登录服务；实际网站响应另行核对。
 
-### <span id="jobs-toc-heading-13" data-jobs-toc="v2">[【MacOS】Tomcat_Config.sh](<./MacOS/【MacOS】Tomcat_Config.sh/【MacOS】Tomcat_Config.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-13" data-jobs-toc="v2">[【MacOS】Tomcat_Config.sh](<./Sh@MacOS/【MacOS】Tomcat_Config.sh/【MacOS】Tomcat_Config.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 检测、安装并管理真正的 Homebrew [**Tomcat**](https://tomcat.apache.org/) 服务。
 
@@ -175,7 +175,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 回车只查服务；输入 `start` 启动并注册用户登录服务，输入 `stop` 停止并取消注册。
 - 查询操作后状态，显示配置位置；HTTP 端口与响应依据实际配置验证。
 
-### <span id="jobs-toc-heading-14" data-jobs-toc="v2">[【MacOS】下载网页中无法下载的视频.sh](<./MacOS/【MacOS】下载网页中无法下载的视频.sh/【MacOS】下载网页中无法下载的视频.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-14" data-jobs-toc="v2">[【MacOS】下载网页中无法下载的视频.sh](<./Sh@MacOS/【MacOS】下载网页中无法下载的视频.sh/【MacOS】下载网页中无法下载的视频.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 使用 [**you-get**](https://github.com/soimort/you-get) 下载受支持网页的视频，指定本地输出目录。
 
@@ -183,7 +183,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 验证 Homebrew 和小写 `you-get`，按选择安装、修复或升级；可选准备 [**FFmpeg**](https://ffmpeg.org/) 合并媒体。
 - 显示脱敏来源后下载到所选目录，默认脚本旁 `Downloads`；失败保留部分文件和退出码。
 
-### <span id="jobs-toc-heading-15" data-jobs-toc="v2">[【MacOS】关于Gem.sh](<./MacOS/【MacOS】关于Gem.sh/【MacOS】关于Gem.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">[【MacOS】关于Gem.sh](<./Sh@MacOS/【MacOS】关于Gem.sh/【MacOS】关于Gem.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 检查 [**RubyGems**](https://rubygems.org/)，按确认配置用户软件源并更新用户 [**Ruby**](https://www.ruby-lang.org/) 环境。
 
@@ -191,7 +191,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 回车保留软件源；选择官方或 Ruby China 后，另需 `YES` 才备份并保存用户配置。
 - 用户工具链可逐项选择更新 RubyGems 和 Gem；旧版清理需 `YES`，系统 Ruby 不执行升级。
 
-### <span id="jobs-toc-heading-16" data-jobs-toc="v2">[【MacOS】升级Ruby环境.sh](<./MacOS/【MacOS】升级Ruby环境.sh/【MacOS】升级Ruby环境.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-16" data-jobs-toc="v2">[【MacOS】升级Ruby环境.sh](<./Sh@MacOS/【MacOS】升级Ruby环境.sh/【MacOS】升级Ruby环境.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 沿当前 Ruby 管理来源升级，并保护系统 Ruby。
 
@@ -199,7 +199,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 按选择通过现有 rbenv 安装稳定版本，或通过 Homebrew 安装、修复或升级 Ruby。
 - 用户默认版本或 Shell PATH 持久修改另需 `YES`，先备份，完成后复检；未知管理器保留原状。
 
-### <span id="jobs-toc-heading-17" data-jobs-toc="v2">[【MacOS】向系统受保护区域文件末尾追加写入内容.sh](<./MacOS/【MacOS】向系统受保护区域文件末尾追加写入内容.sh/【MacOS】向系统受保护区域文件末尾追加写入内容.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-17" data-jobs-toc="v2">[【MacOS】向系统受保护区域文件末尾追加写入内容.sh](<./Sh@MacOS/【MacOS】向系统受保护区域文件末尾追加写入内容.sh/【MacOS】向系统受保护区域文件末尾追加写入内容.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 备份后向明确选择的普通文件追加一行文本。
 
@@ -207,7 +207,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - 精确 `YES` 后才按需请求权限，保留同目录原文备份，临时副本中追加。
 - 核对目标无并发变化后原子写回并校验；日志记录备份恢复位置，追加内容不写日志。
 
-### <span id="jobs-toc-heading-18" data-jobs-toc="v2">[【MacOS】批量隐藏某文件夹下的文件后缀名.sh](<./MacOS/【MacOS】批量隐藏某文件夹下的文件后缀名.sh/【MacOS】批量隐藏某文件夹下的文件后缀名.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-18" data-jobs-toc="v2">[【MacOS】批量隐藏某文件夹下的文件后缀名.sh](<./Sh@MacOS/【MacOS】批量隐藏某文件夹下的文件后缀名.sh/【MacOS】批量隐藏某文件夹下的文件后缀名.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 隐藏或恢复 [**Finder**](https://support.apple.com/guide/mac-help/get-to-know-the-finder-mchlp2605/mac) 文件扩展名显示，保留真实文件名与内容。
 
@@ -215,7 +215,7 @@ MacOS 目录共有 15 个主脚本入口，按 Git 跟踪的普通文本 `.sh` �
 - NUL 遍历普通文件，跳过 `.git`、`node_modules`、`Pods`、`.dart_tool`、`build` 和 `DerivedData`。
 - 逐项记录实际结果；空目录明确提示，有失败最终返回非零。
 
-### <span id="jobs-toc-heading-19" data-jobs-toc="v2">[【MacOS】配置Docker.sh](<./MacOS/【MacOS】配置Docker.sh/【MacOS】配置Docker.sh>)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-19" data-jobs-toc="v2">[【MacOS】配置Docker.sh](<./Sh@MacOS/【MacOS】配置Docker.sh/【MacOS】配置Docker.sh>)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 按选择安装或升级 [**Docker Desktop**](https://docs.docker.com/desktop/)，分别检查 CLI 与引擎。
 
