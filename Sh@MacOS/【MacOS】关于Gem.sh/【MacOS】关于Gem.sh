@@ -859,7 +859,7 @@ jobs_fzf_probe() {
   jobs_fzf_bounded_probe /usr/bin/env -u FZF_DEFAULT_OPTS -u FZF_DEFAULT_OPTS_FILE -u FZF_DEFAULT_COMMAND "$candidate" --version >/dev/null 2>&1 || return 1
   output="$(print -r -- "P"$'\t'"$probe" | jobs_fzf_bounded_probe /usr/bin/env -u FZF_DEFAULT_OPTS -u FZF_DEFAULT_OPTS_FILE -u FZF_DEFAULT_COMMAND \
     "$candidate" --filter="$probe" --delimiter=$'\t' --with-nth=2.. --no-multi --sync --print-query --layout=reverse --height=60% --border \
-      --bind='up:up,down:down,tab:down,shift-tab:up' --expect=left --header='↑/↓ 选择；回车确认；← 返回上一层；Esc / Ctrl+C 取消')" || result=$?
+      --bind='up:up,down:down,tab:down,shift-tab:up' --expect=left,shift-left,alt-left,ctrl-left,alt-shift-left,ctrl-shift-left,ctrl-alt-left,ctrl-alt-shift-left --header='↑/↓ 选择；回车确认；← 返回上一层；Esc / Ctrl+C 取消')" || result=$?
   (( result == 0 )) && [[ "${output##*$'\n'}" == P$'\t'"$probe" ]]
 }
 
@@ -950,14 +950,19 @@ jobs_fzf_pick() {
   done
   selected="$(print -rl -- "${menu[@]}" | /usr/bin/env -u FZF_DEFAULT_OPTS -u FZF_DEFAULT_OPTS_FILE -u FZF_DEFAULT_COMMAND \
     "$JOBS_FZF_BIN" --no-multi --sync --print-query --query="$JOBS_FZF_QUERY" --layout=reverse --height=60% --border --delimiter=$'\t' --with-nth=2.. --prompt="$title > " \
-      --bind='up:up,down:down,tab:down,shift-tab:up' --expect=left --header="$header")" || result=$?
+      --bind='up:up,down:down,tab:down,shift-tab:up' --expect=left,shift-left,alt-left,ctrl-left,alt-shift-left,ctrl-shift-left,ctrl-alt-left,ctrl-alt-shift-left --header="$header")" || result=$?
   if [[ "$selected" == *$'\n'* ]]; then
     JOBS_FZF_QUERY="${selected%%$'\n'*}"
     selected="${selected#*$'\n'}"
     key="${selected%%$'\n'*}"
     record="${selected#*$'\n'}"
   fi
-  if [[ "$key" == left ]]; then
+  if [[ "$key" == (left|shift-left|alt-left|ctrl-left|alt-shift-left|ctrl-shift-left|ctrl-alt-left|ctrl-alt-shift-left) ]]; then
+    local queued_key=''
+    # 退页后必须重新按键，避免将离开页排队的回车交给上一页。
+    if [[ -t 0 || -t 2 ]]; then
+      while IFS= read -sk 1 -t 0.15 queued_key 2>/dev/null; do :; done
+    fi
     [[ "$level" == root ]] && return 130 || return 20
   fi
   (( result == 0 )) || { (( result == 1 || result == 130 )) && return 130; return "$result"; }
@@ -1626,16 +1631,55 @@ inspect_gem_environment() {
   log "ℹ Ruby：$RUBY_BIN；Gem：$GEM_BIN；Gem Home：$GEM_HOME_RESOLVED"
   run_logged "$GEM_BIN" sources --list || return $?
 }
+# 左方向键结束当前编辑，并将返回动作与字符串输入分开。
+jobs_config_back_widget() {
+  config_back=1
+  BUFFER=''
+  # 页切换前清掉已排队的按键，上一页只接受返回后重新按下的键。
+  local pending_key=''
+  while IFS= read -sk 1 -t 0.15 pending_key 2>/dev/null; do
+    :
+  done
+  zle accept-line
+}
+# 仅读取配置页；专用键位不改动用户的默认绑定。
+jobs_read_config_line() {
+  local KEYTIMEOUT=30 sequence=''
+  local prompt="$1" answer='' config_back=0 read_result=0
+  if [[ -t 0 ]]; then
+    zle -N jobs_config_back_widget
+    bindkey -N jobs-config-line emacs
+    for sequence in $'\e[D' $'\eOD' $'\e\e[D' $'\e\eOD' $'\e[1;'{2..8}D; do
+      bindkey -M jobs-config-line "$sequence" jobs_config_back_widget || { read_result=1; break; }
+    done
+    (( read_result != 0 )) || vared -e -M jobs-config-line -m jobs-config-line -p "${prompt//\%/%%}" answer || read_result=$?
+    bindkey -D jobs-config-line
+    (( config_back == 0 )) || return 10
+    (( read_result == 0 )) || return 1
+  else
+    IFS= read -r "answer?$prompt" || return 1
+  fi
+  REPLY="$answer"
+}
 # 将软件源写入独立暂存配置，验证后再检查并发变化并替换用户文件。
 configure_gem_source() {
   local choice="" source config="$HOME/.gemrc" backup="" stage exists=0
-  choice="$(jobs_fzf_choose '选择 Gem 软件源（默认保留）' root '官方 https://rubygems.org/' 'Ruby China https://gems.ruby-china.com/')" || { local result=$?; (( result == 130 )) && return 0; return "$result"; }
-  case "$choice" in
-    '官方 https://rubygems.org/') source=https://rubygems.org/ ;;
-    'Ruby China https://gems.ruby-china.com/') source=https://gems.ruby-china.com/ ;;
-    *) return 1 ;;
-  esac
-  confirm_yes "将用户级 Gem 软件源替换为 $source？先备份 .gemrc，原有其它配置保留。" || return 0
+  local input_result=0
+  while true; do
+    choice="$(jobs_fzf_choose '选择 Gem 软件源（默认保留）' root '官方 https://rubygems.org/' 'Ruby China https://gems.ruby-china.com/')" || { local result=$?; (( result == 130 )) && return 0; return "$result"; }
+    case "$choice" in
+      '官方 https://rubygems.org/') source=https://rubygems.org/ ;;
+      'Ruby China https://gems.ruby-china.com/') source=https://gems.ruby-china.com/ ;;
+      *) return 1 ;;
+    esac
+    log "⚠ 将用户级 Gem 软件源替换为 $source？先备份 .gemrc，原有其它配置保留。"
+    input_result=0
+    jobs_read_config_line "$(jobs_prompt_render '输入全大写 YES（区分大小写） 执行；← 返回软件源选择；其它输入取消：')" || input_result=$?
+    (( input_result == 10 )) && continue
+    (( input_result == 0 )) || fail '输入结束，已停止后续操作。'
+    [[ "$REPLY" == YES ]] || return 0
+    break
+  done
   if [[ -z "$RUBY_BIN" || -z "$GEM_BIN" || -z "$GEM_RUBY" ]]; then
     jobs_required_user_ruby || return $?
     inspect_gem_environment || return $?

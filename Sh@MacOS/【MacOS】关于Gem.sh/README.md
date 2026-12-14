@@ -88,7 +88,7 @@ zsh "./【MacOS】关于Gem.sh"
 
 1、展示内置自述并确认；检查 Ruby、Gem 和实际 Gem Home，显示脱敏软件源。
 
-2、回车保留源，或选择官方 / Ruby China；输入 `YES` 后备份用户 `.gemrc`，写入并复检。
+2、在 fzf 中选择官方或 Ruby China，取消则保留现有源。确认页可按 `←` 返回软件源选择，输入全大写 `YES` 后备份用户 `.gemrc`，写入并复检。
 
 3、识别系统 Ruby / Gem 或不可写 Gem Home，命中时跳过所有包更新与清理。
 
