@@ -1,5 +1,7 @@
 # `JobsCommand@Sh`
 
+![Collection Shell Scripts](https://img.shields.io/badge/collection-Shell%20Scripts-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->

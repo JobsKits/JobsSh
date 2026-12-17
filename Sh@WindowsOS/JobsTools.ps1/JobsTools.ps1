@@ -612,6 +612,13 @@ function Format-JobsUrlText {
     }
     [void]$visible.Append($value.Substring($offset))
     $plain = $visible.ToString(); $starts = @{}; $ends = @{}
+    # 仅在显示层为退出码数字着色，保留原样式和纯文本日志。
+    $exitStarts = @{}; $exitEnds = @{}
+    foreach ($match in [regex]::Matches($plain, '(?i)(?:退出[码碼]|exit[ -]?code)[ \t]*(?:[：:=为][ \t]*)?([+-]?[0-9]+)(?![0-9]|\.[0-9]|[a-z_])')) {
+        $number = $match.Groups[1]
+        $exitStarts[$number.Index] = if ($number.Value -match '^[+-]?0+$') { '[1;32m' } else { '[1;31m' }
+        $exitEnds[$number.Index + $number.Length - 1] = $true
+    }
     foreach ($range in @(Get-JobsUrlRanges $plain)) { $starts[$range.Start] = $true; $ends[$range.End - 1] = $true }
     $escape = [string][char]27; $active = ''; $inUrl = $false; $output = New-Object Text.StringBuilder
     for ($index = 0; $index -le $plain.Length; $index++) {
@@ -634,7 +641,9 @@ function Format-JobsUrlText {
         }
         if ($index -eq $plain.Length) { break }
         if ($starts.ContainsKey($index)) { [void]$output.Append($escape + '[32;4m'); $inUrl = $true }
+        if (!$inUrl -and $exitStarts.ContainsKey($index)) { [void]$output.Append($escape + $exitStarts[$index]) }
         [void]$output.Append($plain[$index])
+        if (!$inUrl -and $exitEnds.ContainsKey($index)) { [void]$output.Append($escape + '[0m' + $active) }
         if ($ends.ContainsKey($index)) { [void]$output.Append($escape + '[0m' + $active); $inUrl = $false }
     }
     return $output.ToString()
@@ -648,6 +657,9 @@ function Format-JobsDisplayText {
     if ($Question) {
         $plain = Format-JobsUrlText $Text
         if ($plain.Length -eq 0) { return $plain }
+        if ($plain -match '(?i)(?:退出[码碼]|exit[ -]?code)[ \t]*(?:[：:=为][ \t]*)?([+-]?[0-9]+)(?![0-9]|\.[0-9]|[a-z_])') {
+            return Format-JobsUrlText ($escape + '[1;31m' + $plain + $escape + '[0m') -Color
+        }
         return ($escape + '[1;31m' + $plain + $escape + '[0m')
     }
 
@@ -1123,18 +1135,88 @@ function Invoke-JobsWebContainer([string]$Kind) {
 }
 # 明确选择下载流程后准备必要模块，下载前核对授权 URL 与目标。
 # 下载流程缺失模块时持续重试临时网络故障，安装成功后验证同一个 Python 的实际模块。
+# 仅保留出口地区，不输出公网 IP。沿用当前进程已有代理。
+function Get-JobsPublicRegion([string]$Curl) {
+    if ($env:JOBS_DOWNLOAD_REGION) {
+        $requested = $env:JOBS_DOWNLOAD_REGION.ToUpperInvariant()
+        if ($requested -in @('CN','OVERSEAS')) { return $requested }
+        return 'unknown'
+    }
+    if (!$Curl) { return 'unknown' }
+    try {
+        $lines = @(& $Curl -q -sf --proto '=https' --connect-timeout 2 --max-time 3 --max-filesize 4096 'https://www.cloudflare.com/cdn-cgi/trace' 2>$null | Where-Object { $_ -clike 'loc=*' })
+        if ($LASTEXITCODE -eq 0 -and $lines.Count -eq 1 -and $lines[0] -cmatch '^loc=([A-Z]{2})$' -and $Matches[1] -cne 'XX') { return $Matches[1] }
+    } catch [Management.Automation.PipelineStoppedException] { throw }
+      catch [OperationCanceledException] { throw }
+      catch {}
+    return 'unknown'
+}
+
+# 仅明确大陆可自动使用大陆镜像。镜像持续低速时按实际传输速率选路。
+function Get-JobsPublicOrder([string]$Region, [string]$Official, [string]$Mirror, [long]$DirectRate, [long]$MirrorRate) {
+    if ($Region -cne 'CN' -or $MirrorRate -le 0) { return $Official }
+    if ($MirrorRate -ge 131072 -or $MirrorRate -gt $DirectRate) { return $Mirror, $Official }
+    return $Official, $Mirror
+}
+
+# 上轮下载失败后，不能把旧出口选出的大陆地址带到新网络。
+function Test-JobsMainlandRetry {
+    if (![Environment]::SystemDirectory) { return $false }
+    $curl = Join-Path ([Environment]::SystemDirectory) 'curl.exe'
+    return [IO.File]::Exists($curl) -and (Get-JobsPublicRegion $curl) -ceq 'CN'
+}
+
+# 不读取用户包名。只对本入口固定的公开 you-get 索引测速。
+function Get-JobsYouGetPipSources([string]$Python) {
+    if ([Environment]::GetEnvironmentVariables().Keys -match '^PIP_(?:CONFIG_FILE|INDEX_URL|EXTRA_INDEX_URL|NO_INDEX|TRUSTED_HOST|PROXY|FIND_LINKS)$') { return '' }
+    $config = Invoke-JobsFzfProcess $Python @('-I','-B','-m','pip','config','list') -Probe
+    if ($config.Code -ne 0 -or ($config.Lines -match 'index-url|no-index|trusted-host|proxy|find-links')) { return '' }
+    if (![Environment]::SystemDirectory) { return '' }
+    $curl = Join-Path ([Environment]::SystemDirectory) 'curl.exe'
+    if (![IO.File]::Exists($curl)) { return '' }
+    $region = Get-JobsPublicRegion $curl
+    $official = 'https://pypi.org/simple/'
+    $mirror = 'https://pypi.tuna.tsinghua.edu.cn/simple/'
+    $rate = @{}
+    $sources = @($official)
+    if ($region -ceq 'CN') { $sources += $mirror }
+    foreach ($source in $sources) {
+        $rate[$source] = 0L
+        $file = [IO.Path]::GetTempFileName()
+        try {
+            $stats = & $curl -q -sfL --proto '=https' --proto-redir '=https' --connect-timeout 2 --max-time 4 --max-filesize 1048576 --output $file --write-out '%{http_code} %{speed_download}' ($source+'you-get/') 2>$null
+            if ($LASTEXITCODE -eq 0 -and $stats -match '^200 ([0-9]+)(?:\.[0-9]+)?$') {
+                $speed = [long]$Matches[1]
+                if ([IO.File]::ReadAllText($file) -match 'you[_-]get-[0-9].*?\.(?:whl|tar\.gz)') { $rate[$source] = $speed }
+            }
+        } finally { [IO.File]::Delete($file) }
+    }
+    if ($region -cne 'CN' -or !$rate[$mirror]) { return $official }
+    return Get-JobsPublicOrder $region $official $mirror $rate[$official] $rate[$mirror]
+}
+
 function Ensure-JobsYouGet {
     param([string]$Python,[switch]$Upgrade)
     $probe=Invoke-JobsFzfProcess $Python @('-m','you_get','--version') -Probe
     if($probe.Code -eq 0 -and -not $Upgrade){return}
     Show-JobsSource 'you-get' 'https://pypi.org/project/you-get/' '当前用户 Python site-packages'
     $arguments=@('-m','pip','install','--user','you-get');if($Upgrade){$arguments+=@('--upgrade')};$delay=1
+    $sources = @(Get-JobsYouGetPipSources $Python)
+    $attempt = 0
     while($true){
-        try{Invoke-JobsNative $Python $arguments;break}catch{
+        if ($attempt -gt 0 -and $sources.Count -gt 1 -and !(Test-JobsMainlandRetry)) { $sources = @('https://pypi.org/simple/') }
+        $next = $sources[$attempt % $sources.Count]
+        $install = $arguments
+        if ($next) {
+            Write-JobsLog ('you-get 索引：' + $next)
+            $install += @('--index-url',$next,'--timeout','20','--retries','1')
+        }
+        try{Invoke-JobsNative $Python $install;break}catch{
             $code=$_.Exception.Data['JobsNativeCode'];$diagnostic=[string]$_.Exception.Data['JobsNativeOutput']
             if($code -in @(130,1223,1602,-1073741510,-2147023673)){throw}
             if(-not $code -or $diagnostic -notmatch '(?i)connection|timed?.out|timeout|network|temporary.failure|name.resolution|retrying|网络|连接|超时|暂时') {throw}
             if($diagnostic -match '(?i)permission|access.denied|no.space|disk.full|hash|checksum|certificate|unauthor|license|agreement|unsupported|not.supported|no.matching.distribution|权限|拒绝|空间不足|许可|协议|不支持'){throw}
+            $attempt++
             Write-JobsLog "you-get 网络获取未完成，$delay 秒后重试；Ctrl+C 停止。";Start-Sleep -Seconds $delay;$delay=[Math]::Min(30,$delay*2)
         }
     }
