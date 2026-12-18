@@ -1319,7 +1319,7 @@ function Invoke-JobsDockerSetup {
 function Invoke-JobsShTool([string]$Tool,[switch]$Check) {
     $script:JobsLog=$null
     $summary=@{'MySQL'='安装/管理专属 MySQL8.4 Docker容器；只回环3306，数据卷持久保留。';'MySQLConfig'='隔离验证并备份应用 MySQL配置，按原服务状态重启；失败恢复。';'MySQLReset'='保留旧容器与数据，另建全新空密码 MySQL，仅供本机测试并实连验证。';'MySQLRemove'='卸载本工具MySQL容器，默认保留数据；独立二次确认才删除明确数据卷。';'GoProject'='可选安装Go，创建新的Gin工程；依赖下载、测试、运行分别确认。';'HEIC2Jpg'='可选安装ImageMagick，将第一层HEIC转到JPEG目录，保留原图和既有目标。';'Java'='检查/安装Java；备份后配置或精确恢复当前用户JAVA_HOME和Path。';'PhpApache'='安装/管理PHP与Apache官方容器；只读挂载网站目录，回环8082。';'Tomcat'='安装/管理Tomcat官方容器；复制部署文件到持久卷，回环8083，保留源文件。';'VideoDownload'='安装you-get或下载本人有权使用的网页视频至所选目录，显示脱敏来源。';'Gem'='检查RubyGems，选择备份修改软件源、升级或清理旧Gem。';'Ruby'='从winget目录选择明确RubyInstaller版本并安装/升级，不覆盖未知管理器。';'AppendProtected'='备份后向选定普通UTF-8文件追加一行，权限不足停止，不自动提权。';'FileExtensions'='经明确确认设置当前用户全部Explorer窗口扩展名显示，保留真实文件名。';'Docker'='检查CLI与引擎、可选安装/升级并打开Docker Desktop，不自动修改WSL/系统功能。'}
-    Write-JobsEnterChoiceText ("Jobs Windows｜$Tool`n用途与影响："+$summary[$Tool]+"`n确认后显示实际日志位置；Ctrl+C 取消，危险变更精确 YES。")
+    Write-JobsEnterChoiceText ("Jobs Windows｜$Tool`n用途与影响："+$summary[$Tool]+"`n确认后显示实际日志位置；Ctrl+C 取消，危险变更精确 YES。") -ForegroundColor Green
     if($Check){
         $dependencies=@{MySQL=@('docker.exe');MySQLConfig=@('docker.exe');MySQLReset=@('docker.exe');MySQLRemove=@('docker.exe');GoProject=@('go.exe');HEIC2Jpg=@('magick.exe');Java=@('java.exe','javac.exe');PhpApache=@('docker.exe');Tomcat=@('docker.exe');VideoDownload=@('python.exe');Gem=@('ruby.exe','gem.cmd');Ruby=@('winget.exe');Docker=@('docker.exe')}
         Write-JobsEnterChoiceText '只读检查：入口与模块加载成功；只查询命令是否存在，不启动或写业务文件。'
@@ -1327,7 +1327,12 @@ function Invoke-JobsShTool([string]$Tool,[switch]$Check) {
         return
     }
     if([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT){throw '本入口仅支持 Windows；当前平台只能使用 -Check。'}
-    if((Read-JobsText '按回车继续；任意字符取消') -ne ''){return}
+    if ([Console]::IsInputRedirected) { throw '请在交互终端运行。' }
+    do {
+        Write-JobsEnterChoiceText '直接按回车继续，Ctrl+C 取消：' -NoNewline -Question
+        $introAnswer = [Console]::ReadLine()
+        if ($null -eq $introAnswer) { throw '输入已结束，已取消。' }
+    } while ($introAnswer.Length -ne 0)
     $script:JobsLog=Join-Path ([IO.Path]::GetTempPath()) ("JobsSh-"+$Tool+'-'+[Guid]::NewGuid().ToString('N')+'.log');Write-JobsLog "日志：$script:JobsLog"
     switch($Tool){
         'MySQL'{Invoke-JobsMySQL};'MySQLConfig'{Invoke-JobsMySQLConfig};'MySQLReset'{Invoke-JobsMySQLReset};'MySQLRemove'{Invoke-JobsMySQLRemove};'GoProject'{Invoke-JobsGoProject};'HEIC2Jpg'{Invoke-JobsHEIC};'Java'{Invoke-JobsJava};'PhpApache'{Invoke-JobsWebContainer 'PhpApache'};'Tomcat'{Invoke-JobsWebContainer 'Tomcat'};'VideoDownload'{Invoke-JobsVideo};'Gem'{Invoke-JobsGem};'Ruby'{Invoke-JobsRuby};'AppendProtected'{Invoke-JobsAppendProtected};'FileExtensions'{Invoke-JobsExtensions};'Docker'{Invoke-JobsDockerSetup};default{throw "未知工具：$Tool"}

@@ -1835,18 +1835,28 @@ jobs_required_user_ruby() {
 
 SCRIPT_SOURCE="${(%):-%x}"
 # 在任何写入前说明用途与风险，并阻止无交互运行。
+jobs_intro_text() {
+  if [[ -t 1 ]] && jobs_prompt_color_ready; then
+    printf '\033[0;32m%s\033[0m\n' "$1"
+  else
+    print -r -- "$1"
+  fi
+}
+
 show_script_intro_and_wait() {
-  print -r -- '============================== 脚本内置自述 =============================='
-  print -r -- '脚本名称：【MacOS】关于Gem.sh'
-  print -r -- '核心用途：查看 RubyGems 软件源，可选修改用户源、更新与清理。'
-  print -r -- '影响范围：系统 Ruby 只读；软件源配置和删除旧 Gem 须输入 YES；不使用 sudo。'
-  jobs_prompt_output print -r -- '运行策略：安装/升级直接回车跳过，输入任意字符执行；持久配置或清理需 YES。'
-  print -r -- '取消方式：Ctrl+C 或输入结束立即停止；确认前不会写日志或执行安装。'
-  print -r -- "脚本位置：${SCRIPT_SOURCE:A}"
-  print -r -- "日志位置：${TMPDIR:-/tmp}/${${${SCRIPT_SOURCE:A}:t}%.*}.log"
-  print -r -- '============================================================================'
+  jobs_intro_text '脚本名称：【MacOS】关于Gem.sh'
+  jobs_intro_text '核心用途：查看 RubyGems 软件源，可选修改用户源、更新与清理。'
+  jobs_intro_text '影响范围：系统 Ruby 只读；软件源配置和删除旧 Gem 须输入 YES；不使用 sudo。'
+  jobs_intro_text '运行策略：安装/升级直接回车跳过，输入任意字符执行；持久配置或清理需 YES。'
+  jobs_intro_text '取消方式：Ctrl+C 或输入结束立即停止；确认前不会写日志或执行安装。'
+  jobs_intro_text "脚本位置：${SCRIPT_SOURCE:A}"
+  jobs_intro_text "日志位置：${TMPDIR:-/tmp}/${${${SCRIPT_SOURCE:A}:t}%.*}.log"
   [[ -t 0 ]] || { print -u2 -r -- '✖ 没有可交互输入，请在终端中使用 zsh 运行。'; exit 1; }
-  read -r "?$(jobs_prompt_render '👉 已了解用途与影响，按回车继续；Ctrl+C 取消：')" _ || exit 1
+  local jobs_intro_reply
+  while true; do
+    IFS= read -r "jobs_intro_reply?$(jobs_prompt_render '直接按回车继续，Ctrl+C 取消：')" || exit 1
+    [[ -z "$jobs_intro_reply" ]] && break
+  done
 }
 # 剥离展示控制码、URL 凭据与查询参数，业务地址保持原样。
 sanitize_stream() {

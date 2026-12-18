@@ -866,19 +866,20 @@ show_script_intro_and_wait() {
   intro_line body "核心用途：${SCRIPT_PURPOSE}"
   intro_line body "影响范围：${SCRIPT_IMPACT}"
   intro_line body "日志位置：${LOG_FILE}（确认后追加记录）"
-  jobs_prompt_output intro_line body '按回车继续；Ctrl+C 或输入结束取消。安装、升级另行选择，直接回车跳过。'
+  intro_line body '安装与升级另行选择，直接回车跳过。'
   [[ -t 0 ]] || { print -u2 -r -- '✖ 当前没有可交互输入，请在终端运行。'; exit 1; }
-  local answer
-  IFS= read -r "answer?$(jobs_prompt_render '➤ 已了解用途与影响，按回车继续：')" || exit 1
+  local jobs_intro_reply
+  while true; do
+    IFS= read -r "jobs_intro_reply?$(jobs_prompt_render '直接按回车继续，Ctrl+C 取消：')" || exit 1
+    [[ -z "$jobs_intro_reply" ]] && break
+  done
 }
 # 按终端能力渲染标题与正文，日志和非终端保持纯文本。
 intro_line() {
-  local role="$1" message="$2" style='0;34'
-  [[ "$role" != title ]] || style='1;31'
-  if [[ -t 1 && -n "${TERM:-}" && "${TERM:-}" != dumb && -z "${NO_COLOR+x}" ]]; then
-    printf '\033[%sm%s\033[0m\n' "$style" "$message"
+  if [[ -t 1 ]] && jobs_prompt_color_ready; then
+    printf '\033[0;32m%s\033[0m\n' "$2"
   else
-    print -r -- "$message"
+    print -r -- "$2"
   fi
 }
 # 初始化当前进程选项及私有日志，不读取或改写 Shell 启动文件。
