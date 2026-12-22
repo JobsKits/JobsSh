@@ -38,7 +38,6 @@
 "/Sh@MacOS/\343\200\220MacOS\343\200\221Golang.sh/README.md" filter=jobs-markdown-toc
 "/Sh@MacOS/\343\200\220MacOS\343\200\221Java.sh/README.md" filter=jobs-markdown-toc
 "/Sh@MacOS/\343\200\220MacOS\343\200\221Tomcat.sh/README.md" filter=jobs-markdown-toc
-"/Sh@WindowsOS/Tests/README.md" filter=jobs-markdown-toc
 "/Sh@WindowsOS/【WindowsOS】Docker配置.ps1/README.md" filter=jobs-markdown-toc
 "/Sh@WindowsOS/【WindowsOS】GoProject.ps1/README.md" filter=jobs-markdown-toc
 "/Sh@WindowsOS/【WindowsOS】HEIC2Jpg.ps1/README.md" filter=jobs-markdown-toc
@@ -55,7 +54,9 @@
 "/Sh@WindowsOS/【WindowsOS】文件扩展名显示.ps1/README.md" filter=jobs-markdown-toc
 "/Sh@WindowsOS/【WindowsOS】网页视频下载.ps1/README.md" filter=jobs-markdown-toc
 "/Sh@WindowsOS/JobsTools.ps1/README.md" filter=jobs-markdown-toc
-"/Sh@WindowsOS/Tests/Regression.ps1/README.md" filter=jobs-markdown-toc
+"/Sh@MacOS/\343\200\220MacOS\343\200\221Golang.sh/Gorm.go/localGoEnvInfo.md" filter=jobs-markdown-toc
+"/Sh@MacOS/\343\200\220MacOS\343\200\221Golang.sh/MacOS-Golang.md/MacOS-Golang.md" filter=jobs-markdown-toc
+"/Sh@MacOS/\343\200\220MacOS\343\200\221Golang.sh/Mysql.go/localGoEnvInfo.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
 
 "/Sh@WindowsOS/**/*.cmd" text eol=crlf

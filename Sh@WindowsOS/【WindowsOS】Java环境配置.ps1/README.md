@@ -18,12 +18,14 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > **目的：** Java检查与用户配置。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - check实际检查[**Java**](https://www.java.com/) `java/javac`；install通过winget安装Eclipse Temurin21。configure选择JDK后备份用户JAVA_HOME/Path并YES持久设置；restore核对没有后续修改再恢复，不修改系统变量。安装后重开终端复检。
 - [PowerShell入口](<./【WindowsOS】Java环境配置.ps1>)；只读检查：`& .\【WindowsOS】Java环境配置.ps1 -Check`。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 最低声明环境：[**Windows**](https://www.microsoft.com/windows) 10 x64、[**Windows PowerShell**](https://learn.microsoft.com/powershell/) 5.1；具体工具与服务依赖见[平台说明](../README.md)。最低系统 build 与 x64 实机仍待验。
 - 双击本包 `【WindowsOS】Java环境配置.cmd`，或在 PowerShell 使用 `& .\【WindowsOS】Java环境配置.ps1`；带 `-Check` 只读检查，不安装、不启动业务、不写业务文件。

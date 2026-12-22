@@ -39,7 +39,6 @@
     "Sh@MacOS/【MacOS】Golang.sh/README.md",
     "Sh@MacOS/【MacOS】Java.sh/README.md",
     "Sh@MacOS/【MacOS】Tomcat.sh/README.md",
-    "Sh@WindowsOS/Tests/README.md",
     "Sh@WindowsOS/【WindowsOS】Docker配置.ps1/README.md",
     "Sh@WindowsOS/【WindowsOS】GoProject.ps1/README.md",
     "Sh@WindowsOS/【WindowsOS】HEIC2Jpg.ps1/README.md",
@@ -55,7 +54,11 @@
     "Sh@WindowsOS/【WindowsOS】受保护文件追加.ps1/README.md",
     "Sh@WindowsOS/【WindowsOS】文件扩展名显示.ps1/README.md",
     "Sh@WindowsOS/【WindowsOS】网页视频下载.ps1/README.md",
-    "Sh@WindowsOS/JobsTools.ps1/README.md",
-    "Sh@WindowsOS/Tests/Regression.ps1/README.md"
+    "Sh@WindowsOS/JobsTools.ps1/README.md"
+  ],
+  "countOnly": [
+    "Sh@MacOS/【MacOS】Golang.sh/Gorm.go/localGoEnvInfo.md",
+    "Sh@MacOS/【MacOS】Golang.sh/MacOS-Golang.md/MacOS-Golang.md",
+    "Sh@MacOS/【MacOS】Golang.sh/Mysql.go/localGoEnvInfo.md"
   ]
 }

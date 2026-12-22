@@ -30,25 +30,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】升级Ruby环境.sh` 识别 [**Ruby**](https://www.ruby-lang.org) 的实际管理来源，通过 [**Homebrew**](https://brew.sh/) 或 [**rbenv**](https://github.com/rbenv/rbenv) 管理用户 Ruby，保护 macOS 系统 Ruby。主脚本可独立运行，内置自述不依赖本 `README.md`，运行前先阅读影响范围。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 关注点 | 真实行为 |
 | --- | --- |
 | 来源识别 | 读取 Ruby 实际运行时；rbenv shim / versions 与 Homebrew Cellar / opt 分别路由，未知管理器保持只读。 |
 | 系统 Ruby | 不会运行 `sudo gem update --system`；可另选安装 Homebrew Ruby。 |
 | rbenv | 只选择 ruby-build 当前列出的稳定版本；用户默认版本需独立 `YES` 并备份 version 文件。 |
-
-下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
-
-```text
-━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
-📦 对象：ruby
-📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
-📂 目标位置：当前环境解析出的实际安装位置
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 需要升级当前 Homebrew / rbenv Ruby，或为系统 Ruby 之外另装可维护的用户 Ruby。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。
@@ -76,6 +68,16 @@
 - 持久配置、系统目录和旧版清理必须精确输入 `YES`；EOF 立即停止。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
+
+```text
+━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
+📦 对象：ruby
+📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
+📂 目标位置：当前环境解析出的实际安装位置
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、双击运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

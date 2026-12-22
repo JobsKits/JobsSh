@@ -30,7 +30,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 使用 [**you-get**](https://github.com/soimort/you-get) 下载受支持网页的视频，指定本地输出目录。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 可选安装依赖，下载内容只放到选择的目录；不保证每个站点都支持。
 
@@ -39,8 +43,6 @@
 | 操作顺序 | 输入完整 HTTP / HTTPS URL → 选择目录 → 验证依赖 → 显示脱敏来源 → 下载。 |
 | 交互 | 自述回车继续；安装、修复、升级回车跳过、非空执行。 |
 | 依赖 | Homebrew → you-get；可选 FFmpeg 用于媒体合并。 |
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 使用 [**you-get**](https://github.com/soimort/you-get) 下载受支持网页的视频，指定本地输出目录。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。

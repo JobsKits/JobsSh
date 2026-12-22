@@ -18,12 +18,14 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > **目的：** 受保护文件追加。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 选择唯一普通UTF-8文件，输入一行正文；YES后同目录备份，校验无并发改变后追加并保留BOM。内容不写日志；权限不足时停止，需用户自行管理员方式启动，工具不自动提权。
 - [PowerShell入口](<./【WindowsOS】受保护文件追加.ps1>)；只读检查：`& .\【WindowsOS】受保护文件追加.ps1 -Check`。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 最低声明环境：[**Windows**](https://www.microsoft.com/windows) 10 x64、[**Windows PowerShell**](https://learn.microsoft.com/powershell/) 5.1；具体工具与服务依赖见[平台说明](../README.md)。最低系统 build 与 x64 实机仍待验。
 - 双击本包 `【WindowsOS】受保护文件追加.cmd`，或在 PowerShell 使用 `& .\【WindowsOS】受保护文件追加.ps1`；带 `-Check` 只读检查，不安装、不启动业务、不写业务文件。

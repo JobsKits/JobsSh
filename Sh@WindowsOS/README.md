@@ -34,6 +34,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：64（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 本目录提供与原脚本功能对应的[**Windows**](https://www.microsoft.com/windows)入口，按当前平台的工具、权限和服务方式执行。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -162,10 +164,6 @@ CMD 转发关闭继承的延迟展开，保留路径和参数中的 `!`，并为
 来源：[Docker运行参数](https://docs.docker.com/reference/cli/docker/container/run/)、[MySQL官方镜像](https://hub.docker.com/_/mysql)、[PHP官方镜像](https://hub.docker.com/_/php)、[Tomcat官方镜像](https://hub.docker.com/_/tomcat)。
 
 已进行PowerShell解析/BOM检查、只读入口检查，以及临时文件中的隔离验证；这些结果不代表Windows PowerShell 5.1实机、安装器、WSL2、数据库或服务已实际验收。未运行真实安装、升级、系统配置、服务启动、数据库重置或文件清理。
-
-持续回归入口与范围见 [环境与服务隔离测试](./Tests/README.md)。
-
-
 
 <!-- JOBS_TERMINAL_STYLE_V1:BEGIN -->
 

@@ -7,137 +7,92 @@
 <details>
 <summary>📚 目录（点击展开 / 收起）</summary>
 
-- [1、卸载 和 删除 MySql](#jobs-toc-heading-1)
-  - [1.1、清除程序体](#jobs-toc-heading-2)
-  - [1.2、清除数据库物理实体文件](#jobs-toc-heading-3)
-- [2、多种方式安装和管理 MySql](#jobs-toc-heading-4)
-  - [2.1、用 brew 容器管理 MySql❤️](#jobs-toc-heading-5)
-  - [2.2、从官网下载 MySql 直接安装在本机（未验证)](#jobs-toc-heading-6)
-  - [2.3、用 Macport/brew/MySql 官网下载直接安装到本机的区别](#jobs-toc-heading-7)
-  - [2.4、端口号](#jobs-toc-heading-8)
-  - [2.5、关于版本号](#jobs-toc-heading-9)
-  - [2.6、查询本机的 MySql 的 PID](#jobs-toc-heading-10)
-  - [2.7、mysql与mysqld](#jobs-toc-heading-11)
-  - [2.8、登录 Mysql](#jobs-toc-heading-12)
-  - [2.9、MySql 常见报错分析（欢迎补充）❤️](#jobs-toc-heading-13)
-    - [2.9.1、ERROR 2002 (HY000)](#jobs-toc-heading-14)
-    - [2.9.2、ERROR 1290 (HY000)](#jobs-toc-heading-15)
-    - [2.9.3、ERROR 1227 (42000)](#jobs-toc-heading-16)
-    - [2.9.5、ERROR 1044 (42000)](#jobs-toc-heading-17)
-- [3、关于 Mysql 配置文件 my.cnf](#jobs-toc-heading-18)
-  - [3.1、配置文件的加载顺序](#jobs-toc-heading-19)
-  - [3.2、修改 Mysql 配置文件 my.cnf 的脚本](#jobs-toc-heading-20)
-  - [3.3、一些参数](#jobs-toc-heading-21)
-- [4、查询本机的 MySql 的路径](#jobs-toc-heading-22)
-  - [4.1、安装路径](#jobs-toc-heading-23)
-  - [4.2、安装目录](#jobs-toc-heading-24)
-  - [4.3、存放数据的物理文件目录](#jobs-toc-heading-25)
-- [5、 MySql 用户](#jobs-toc-heading-26)
-  - [5.1、显示全部用户](#jobs-toc-heading-27)
-  - [5.2、显示当前用户](#jobs-toc-heading-28)
-  - [5.3、新建用户](#jobs-toc-heading-29)
-  - [5.4、授权](#jobs-toc-heading-30)
-    - [5.4.1、用户授权](#jobs-toc-heading-31)
-      - [5.4.1.1、加库权限](#jobs-toc-heading-32)
-      - [5.4.1.2、加表权限](#jobs-toc-heading-33)
-    - [5.4.2、用户权限查询](#jobs-toc-heading-34)
-  - [5.5、删除用户](#jobs-toc-heading-35)
-  - [5.6、误删 root 用户的解决办法❤️](#jobs-toc-heading-36)
-    - [5.6.1、运行脚本](#jobs-toc-heading-37)
-    - [5.6.2、以系统用户名进行登录 Mysql ，并执行相关 sql](#jobs-toc-heading-38)
-  - [5.7、更改 MySql 数据库用户名](#jobs-toc-heading-39)
-- [6、MySql 密码修改](#jobs-toc-heading-40)
-  - [6.1、修改非 root 账户对应的密码](#jobs-toc-heading-41)
-  - [6.2、修改 root 账户对应的密码](#jobs-toc-heading-42)
-  - [6.2、通过修改 MySql 的配置文件my.cnf来修改密码【附脚本】❤️](#jobs-toc-heading-43)
-  - [6.3、MySql 的密码策略❤️](#jobs-toc-heading-44)
-- [7、查看 MySql 数据库物理文件存放位置❤️](#jobs-toc-heading-45)
-- [8、命令行建库（test\_jobs）建表（user\_time\_login\_stat）](#jobs-toc-heading-46)
-- [9、MySql 日志](#jobs-toc-heading-47)
-  - [9.1、Mysql 有以下几种日志👇🏻](#jobs-toc-heading-48)
-  - [9.2、日志的查询](#jobs-toc-heading-49)
-- [10、MySql 和 Shell 命令的互相调用](#jobs-toc-heading-50)
-  - [10.1、在 Shell 中执行 MySql 相关查询](#jobs-toc-heading-51)
-  - [10.2、在 MySql 命令行中执行 Shell 相关命令](#jobs-toc-heading-52)
-  - [10.3、MySql 执行外部x.sql](#jobs-toc-heading-53)
-- [11、命令行使用 MySql ❤️](#jobs-toc-heading-54)
-  - [11.1、 显示所有的数据库（注意：databases 是复数末尾要加s）](#jobs-toc-heading-55)
-  - [11.2、删除名为test的数据库](#jobs-toc-heading-56)
-  - [11.3、创建名为test的数据库](#jobs-toc-heading-57)
-  - [11.4、使用用名为test的数据库（可以不用 ;结尾）](#jobs-toc-heading-58)
-  - [11.5、查看数据库test名下有什么表（当前只有一张名为user的表）](#jobs-toc-heading-59)
-  - [11.6、查看数据表user的表结构](#jobs-toc-heading-60)
-- [12、Go语言操作（增删改查）数据库（举例）](#jobs-toc-heading-61)
-  - [12.1、新建用户（账:Jobs;密:Jobs295060456） + 授权（库 + 表）+ 刷新 + 查询 + 建库（Test\_db）用库](#jobs-toc-heading-62)
-  - [12.2、Test\_db.sql](#jobs-toc-heading-63)
-  - [12.3、Go语言代码](#jobs-toc-heading-64)
-- [13、一些插件](#jobs-toc-heading-65)
+- [🔥 前言](#jobs-toc-heading-1)
+- [1、卸载 和 删除 MySql](#jobs-toc-heading-2)
+  - [1.1、清除程序体](#jobs-toc-heading-3)
+  - [1.2、清除数据库物理实体文件](#jobs-toc-heading-4)
+- [2、多种方式安装和管理 MySql](#jobs-toc-heading-5)
+  - [2.1、用 brew 容器管理 MySql❤️](#jobs-toc-heading-6)
+  - [2.2、从官网下载 MySql 直接安装在本机（未验证)](#jobs-toc-heading-7)
+  - [2.3、用 Macport/brew/MySql 官网下载直接安装到本机的区别](#jobs-toc-heading-8)
+  - [2.4、端口号](#jobs-toc-heading-9)
+  - [2.5、关于版本号](#jobs-toc-heading-10)
+  - [2.6、查询本机的 MySql 的 PID](#jobs-toc-heading-11)
+  - [2.7、mysql与mysqld](#jobs-toc-heading-12)
+  - [2.8、登录 Mysql](#jobs-toc-heading-13)
+  - [2.9、MySql 常见报错分析（欢迎补充）❤️](#jobs-toc-heading-14)
+    - [2.9.1、ERROR 2002 (HY000)](#jobs-toc-heading-15)
+    - [2.9.2、ERROR 1290 (HY000)](#jobs-toc-heading-16)
+    - [2.9.3、ERROR 1227 (42000)](#jobs-toc-heading-17)
+    - [2.9.5、ERROR 1044 (42000)](#jobs-toc-heading-18)
+- [3、关于 Mysql 配置文件 my.cnf](#jobs-toc-heading-19)
+  - [3.1、配置文件的加载顺序](#jobs-toc-heading-20)
+  - [3.2、修改 Mysql 配置文件 my.cnf 的脚本](#jobs-toc-heading-21)
+  - [3.3、一些参数](#jobs-toc-heading-22)
+- [4、查询本机的 MySql 的路径](#jobs-toc-heading-23)
+  - [4.1、安装路径](#jobs-toc-heading-24)
+  - [4.2、安装目录](#jobs-toc-heading-25)
+  - [4.3、存放数据的物理文件目录](#jobs-toc-heading-26)
+- [5、 MySql 用户](#jobs-toc-heading-27)
+  - [5.1、显示全部用户](#jobs-toc-heading-28)
+  - [5.2、显示当前用户](#jobs-toc-heading-29)
+  - [5.3、新建用户](#jobs-toc-heading-30)
+  - [5.4、授权](#jobs-toc-heading-31)
+    - [5.4.1、用户授权](#jobs-toc-heading-32)
+      - [5.4.1.1、加库权限](#jobs-toc-heading-33)
+      - [5.4.1.2、加表权限](#jobs-toc-heading-34)
+    - [5.4.2、用户权限查询](#jobs-toc-heading-35)
+  - [5.5、删除用户](#jobs-toc-heading-36)
+  - [5.6、误删 root 用户的解决办法❤️](#jobs-toc-heading-37)
+    - [5.6.1、运行脚本](#jobs-toc-heading-38)
+    - [5.6.2、以系统用户名进行登录 Mysql ，并执行相关 sql](#jobs-toc-heading-39)
+  - [5.7、更改 MySql 数据库用户名](#jobs-toc-heading-40)
+- [6、MySql 密码修改](#jobs-toc-heading-41)
+  - [6.1、修改非 root 账户对应的密码](#jobs-toc-heading-42)
+  - [6.2、修改 root 账户对应的密码](#jobs-toc-heading-43)
+  - [6.2、通过修改 MySql 的配置文件my.cnf来修改密码【附脚本】❤️](#jobs-toc-heading-44)
+  - [6.3、MySql 的密码策略❤️](#jobs-toc-heading-45)
+- [7、查看 MySql 数据库物理文件存放位置❤️](#jobs-toc-heading-46)
+- [8、命令行建库（test\_jobs）建表（user\_time\_login\_stat）](#jobs-toc-heading-47)
+- [9、MySql 日志](#jobs-toc-heading-48)
+  - [9.1、Mysql 有以下几种日志👇🏻](#jobs-toc-heading-49)
+  - [9.2、日志的查询](#jobs-toc-heading-50)
+- [10、MySql 和 Shell 命令的互相调用](#jobs-toc-heading-51)
+  - [10.1、在 Shell 中执行 MySql 相关查询](#jobs-toc-heading-52)
+  - [10.2、在 MySql 命令行中执行 Shell 相关命令](#jobs-toc-heading-53)
+  - [10.3、MySql 执行外部x.sql](#jobs-toc-heading-54)
+- [11、命令行使用 MySql ❤️](#jobs-toc-heading-55)
+  - [11.1、 显示所有的数据库（注意：databases 是复数末尾要加s）](#jobs-toc-heading-56)
+  - [11.2、删除名为test的数据库](#jobs-toc-heading-57)
+  - [11.3、创建名为test的数据库](#jobs-toc-heading-58)
+  - [11.4、使用用名为test的数据库（可以不用 ;结尾）](#jobs-toc-heading-59)
+  - [11.5、查看数据库test名下有什么表（当前只有一张名为user的表）](#jobs-toc-heading-60)
+  - [11.6、查看数据表user的表结构](#jobs-toc-heading-61)
+- [12、Go语言操作（增删改查）数据库（举例）](#jobs-toc-heading-62)
+  - [12.1、新建用户（账:Jobs;密:Jobs295060456） + 授权（库 + 表）+ 刷新 + 查询 + 建库（Test\_db）用库](#jobs-toc-heading-63)
+  - [12.2、Test\_db.sql](#jobs-toc-heading-64)
+  - [12.3、Go语言代码](#jobs-toc-heading-65)
+- [13、一些插件](#jobs-toc-heading-66)
+- [14、章节索引](#%E7%AB%A0%E8%8A%82%E7%B4%A2%E5%BC%95)
 
 </details>
 <!-- jobs-toc:end -->
-- [MacOS（本机）- MySql](#macos本机--mysql)
-  - [1、卸载 和 删除 MySql](#1卸载-和-删除-mysql)
-    - [1.1、清除程序体](#11清除程序体)
-    - [1.2、清除数据库物理实体文件](#12清除数据库物理实体文件)
-  - [2、多种方式安装和管理 MySql](#2多种方式安装和管理-mysql)
-    - [2.1、用 brew 容器管理 MySql❤️](#21用-brew-容器管理-mysql️)
-    - [2.2、从官网下载 MySql 直接安装在本机（未验证）](#22从官网下载-mysql-直接安装在本机未验证)
-    - [2.3、用 `Macport`/`brew`/`MySql` 官网下载直接安装到本机的区别](#23用-macportbrewmysql-官网下载直接安装到本机的区别)
-    - [2.4、查询本机的 MySql 的版本号，以及用什么容器进行下载管理](#24查询本机的-mysql-的版本号以及用什么容器进行下载管理)
-    - [2.5、关于版本号](#25关于版本号)
-    - [2.6、查询本机的 MySql 的 PID](#26查询本机的-mysql-的-pid)
-    - [2.7、`mysql`与`mysqld`](#27mysql与mysqld)
-    - [2.8、登录 Mysql](#28登录-mysql)
-    - [2.9、MySql 常见报错分析（欢迎补充）❤️](#29mysql-常见报错分析欢迎补充️)
-  - [3、关于 Mysql 配置文件 `my.cnf`](#3关于-mysql-配置文件-mycnf)
-    - [3.1、修改 Mysql 配置文件 `my.cnf` 的脚本](#31修改-mysql-配置文件-mycnf-的脚本)
-  - [4、查询本机的 MySql 的路径](#4查询本机的-mysql-的路径)
-    - [4.1、安装路径](#41安装路径)
-    - [4.2、安装目录](#42安装目录)
-    - [4.3、存放数据的物理文件目录](#43存放数据的物理文件目录)
-  - [5、 MySql 用户](#5-mysql-用户)
-    - [5.1、显示全部用户](#51显示全部用户)
-    - [5.2、显示当前用户](#52显示当前用户)
-    - [5.3、新建用户](#53新建用户)
-    - [5.4、删除新建的用户](#54删除新建的用户)
-    - [5.5、误删root用户的解决办法](#55误删root用户的解决办法)
-    - [5.6、授权给新建的用户](#56授权给新建的用户)
-    - [5.7、设置与更改用户密码](#57设置与更改用户密码)
-    - [5.8、更改 MySql 数据库用户名](#58更改-mysql-数据库用户名)
-  - [6、MySql 密码](#6mysql-密码)
-    - [6.1、MySql 忘记密码🌛](#61mysql-忘记密码)
-    - [6.2、通过修改 MySql 的配置文件`my.cnf`来修改密码【附脚本】❤️](#62通过修改-mysql-的配置文件mycnf来修改密码附脚本️)
-    - [6.3、MySql 无密码状态的密码设置](#63mysql-无密码状态的密码设置)
-    - [6.4、MySql 的密码策略❤️](#64mysql-的密码策略️)
-  - [7、查看 MySql 数据库物理文件存放位置❤️](#7查看-mysql-数据库物理文件存放位置️)
-  - [8、命令行建库（test\_jobs）建表（user\_time\_login\_stat）](#8命令行建库test_jobs建表user_time_login_stat)
-  - [9、MySql 日志](#9mysql-日志)
-    - [9.1、Mysql 有以下几种日志👇🏻](#91mysql-有以下几种日志)
-    - [9.2、日志的查询](#92日志的查询)
-  - [10、MySql 和 Shell 命令的互相调用](#10mysql-和-shell-命令的互相调用)
-    - [10.1、在 Shell 中执行 MySql 相关查询](#101在-shell-中执行-mysql-相关查询)
-    - [10.2、在 MySql 命令行中执行 Shell 相关命令](#102在-mysql-命令行中执行-shell-相关命令)
-    - [10.3、MySql 执行外部`x.sql`](#103mysql-执行外部xsql)
-  - [11、命令行使用 MySql](#11命令行使用-mysql)
-    - [11.1、 显示所有的数据库（注意：`databases` 是复数末尾要加`s`）](#111-显示所有的数据库注意databases-是复数末尾要加s)
-    - [11.2、删除名为`test`的数据库](#112删除名为test的数据库)
-    - [11.3、创建名为`test`的数据库](#113创建名为test的数据库)
-    - [11.4、使用用名为`test`的数据库（可以不用 `;`结尾）](#114使用用名为test的数据库可以不用-结尾)
-    - [11.5、查看数据库`test`名下有什么表（当前只有一张名为`user`的表）](#115查看数据库test名下有什么表当前只有一张名为user的表)
-    - [11.6、查看数据表`user`的表结构](#116查看数据表user的表结构)
-  - [12、一些插件](#12一些插件)
+
+## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 前言</span><!-- jobs-toc:heading-end -->
+
+> 当前总行数：730（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 *资料来源*
 
 [C语言中文网/MySQL查看用户权限](http://c.biancheng.net/view/7498.html)
 
-## <span id="jobs-toc-heading-1" data-jobs-toc="v2">1、卸载 和 删除 MySql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">1、卸载 和 删除 MySql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
 [如何清理 brew 安装的 mysql ？mysql 的数据文件在哪里？](https://newsn.net/say/brew-uninstall-mysql.html)
 
-### <span id="jobs-toc-heading-2" data-jobs-toc="v2">1.1、清除程序体 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.1、清除程序体 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *用 brew 管理*
 
@@ -170,7 +125,7 @@ sudo rm -rf $TMPDIR/db/receipts/MySQL*
 sudo rm -rf $SYSTEM_VAR_DIR/db/receipts/com.mysql.*
 ```
 
-### <span id="jobs-toc-heading-3" data-jobs-toc="v2">1.2、清除数据库物理实体文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-4" data-jobs-toc="v2">1.2、清除数据库物理实体文件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *1、先查询数据库物理实体文件路径*
 
@@ -191,9 +146,9 @@ mysql> show global variables like "%datadir%" ;
 rm -r $(brew --prefix)/var/mysql
 ```
 
-## <span id="jobs-toc-heading-4" data-jobs-toc="v2">2、多种方式安装和管理 MySql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-5" data-jobs-toc="v2">2、多种方式安装和管理 MySql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-5" data-jobs-toc="v2">2.1、用 brew 容器管理 MySql❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.1、用 brew 容器管理 MySql❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```bash
 brew install mysql // 安装mysql
@@ -218,13 +173,13 @@ brew services start mysql // 启动MySQL
 
 ![通过brew安装的MySql目录结构](./assets/通过brew安装的MySql目录结构.jpg)
 
-### <span id="jobs-toc-heading-6" data-jobs-toc="v2">2.2、从官网下载 MySql 直接安装在本机（未验证) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-7" data-jobs-toc="v2">2.2、从官网下载 MySql 直接安装在本机（未验证) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```javascript
 open https://juejin.cn/post/6844903956305412104
 ```
 
-### <span id="jobs-toc-heading-7" data-jobs-toc="v2">2.3、用 `Macport`/`brew`/`MySql` 官网下载直接安装到本机的区别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-8" data-jobs-toc="v2">2.3、用 `Macport`/`brew`/`MySql` 官网下载直接安装到本机的区别 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *Macport 和 brew 作为容器管理着 MySql 的生命周期，那么对于 MySql 的服务开启\关闭、重启 等的命令方式不一样*
 
@@ -236,7 +191,7 @@ open https://juejin.cn/post/6844903956305412104
 
 *因为安全原因，MySql的某些版本对于忘记密码的操作不一样，也就是说可能都不存在教程上的文件和路径*
 
-### <span id="jobs-toc-heading-8" data-jobs-toc="v2">2.4、端口号 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2.4、端口号 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *查看MySQL默认端口号*
 
@@ -250,7 +205,7 @@ mysql> show global variables like 'port';
 1 row in set (0.04 sec)
 ```
 
-### <span id="jobs-toc-heading-9" data-jobs-toc="v2">2.5、关于版本号 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-10" data-jobs-toc="v2">2.5、关于版本号 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *MySql 忽然从5.7升级到了8.0，直接跳过了6和7。即，版本号码：5.5/5.6/5.7/8.0*
 
@@ -288,7 +243,7 @@ mysql> select version();
 1 row in set (0.00 sec)
 ```
 
-### <span id="jobs-toc-heading-10" data-jobs-toc="v2">2.6、查询本机的 MySql 的 PID <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-11" data-jobs-toc="v2">2.6、查询本机的 MySql 的 PID <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *👇🏻能和"活动监视器"的数据对得上*
 
@@ -296,7 +251,7 @@ mysql> select version();
 lsof -nP -i | grep mysql   
 ```
 
-### <span id="jobs-toc-heading-11" data-jobs-toc="v2">2.7、`mysql`与`mysqld` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-12" data-jobs-toc="v2">2.7、`mysql`与`mysqld` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *区别*
 
@@ -311,7 +266,7 @@ mysql是命令行客户端程序
 mysqld 的守护进程 mysqld_safe ,也是 mysqld 的父进程（守护进程）
 ```
 
-### <span id="jobs-toc-heading-12" data-jobs-toc="v2">2.8、登录 Mysql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-13" data-jobs-toc="v2">2.8、登录 Mysql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *查询当前登录账户*
 
@@ -335,9 +290,9 @@ mysql
 mysql -u root -p
 ```
 
-### <span id="jobs-toc-heading-13" data-jobs-toc="v2">2.9、MySql 常见报错分析（欢迎补充）❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-14" data-jobs-toc="v2">2.9、MySql 常见报错分析（欢迎补充）❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-#### <span id="jobs-toc-heading-14" data-jobs-toc="v2">2.9.1、ERROR 2002 (HY000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-15" data-jobs-toc="v2">2.9.1、ERROR 2002 (HY000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 【 mysql 服务没有启动】
@@ -353,7 +308,7 @@ ERROR 2002 (HY000): Can't connect to local MySQL server through socket '$TMPDIR/
 如果密码有误，则报错：ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
 ```
 
-#### <span id="jobs-toc-heading-15" data-jobs-toc="v2">2.9.2、ERROR 1290 (HY000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-16" data-jobs-toc="v2">2.9.2、ERROR 1290 (HY000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 相关说明：
@@ -377,21 +332,21 @@ mysql> DROP USER 'root'@'localhost';
 Query OK, 0 rows affected (0.02 sec)
 ```
 
-#### <span id="jobs-toc-heading-16" data-jobs-toc="v2">2.9.3、ERROR 1227 (42000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-17" data-jobs-toc="v2">2.9.3、ERROR 1227 (42000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> FLUSH privileges;
 ERROR 1227 (42000): Access denied; you need (at least one of) the RELOAD privilege(s) for this operation
 ```
 
-#### <span id="jobs-toc-heading-17" data-jobs-toc="v2">2.9.5、ERROR 1044 (42000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-18" data-jobs-toc="v2">2.9.5、ERROR 1044 (42000) <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> create database go_db;
 ERROR 1044 (42000): Access denied for user 'Jobs'@'localhost' to database 'go_db'
 ```
 
-## <span id="jobs-toc-heading-18" data-jobs-toc="v2">3、关于 Mysql 配置文件 `my.cnf` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-19" data-jobs-toc="v2">3、关于 Mysql 配置文件 `my.cnf` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```
 用 brew 管理的 mysql 有2个配置文件：
@@ -400,7 +355,7 @@ ERROR 1044 (42000): Access denied for user 'Jobs'@'localhost' to database 'go_db
 brew_mysql 的配置文件 需要映射到 系统的 mysql 配置文件 方可生效
 ```
 
-### <span id="jobs-toc-heading-19" data-jobs-toc="v2">3.1、配置文件的加载顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-20" data-jobs-toc="v2">3.1、配置文件的加载顺序 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
@@ -416,7 +371,7 @@ brew_mysql 的配置文件 需要映射到 系统的 mysql 配置文件 方可�
 $SYSTEM_CONFIG_DIR/my.cnf $SYSTEM_CONFIG_DIR/mysql/my.cnf $(brew --prefix)/etc/my.cnf ~/.my.cnf 
 ```
 
-### <span id="jobs-toc-heading-20" data-jobs-toc="v2">3.2、修改 Mysql 配置文件 `my.cnf` 的脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-21" data-jobs-toc="v2">3.2、修改 Mysql 配置文件 `my.cnf` 的脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *温馨提示：先修改再运行*
 
@@ -459,20 +414,20 @@ echo "不需要验证密码，直接登录 mysql"
 mysql -p   
 ```
 
-### <span id="jobs-toc-heading-21" data-jobs-toc="v2">3.3、一些参数 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-22" data-jobs-toc="v2">3.3、一些参数 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 `skip_networking`该变量控制是否关闭TCP/IP连接，默认允许，如果启用，则只能本地socker连接。如果只是本地客户端连接，强烈建议开启。
 
-## <span id="jobs-toc-heading-22" data-jobs-toc="v2">4、查询本机的 MySql 的路径 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-23" data-jobs-toc="v2">4、查询本机的 MySql 的路径 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-###  <span id="jobs-toc-heading-23" data-jobs-toc="v2">4.1、安装路径 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+###  <span id="jobs-toc-heading-24" data-jobs-toc="v2">4.1、安装路径 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```bash
 ➜  ~ whereis mysql
 mysql: $(brew --prefix)/bin/mysql $(brew --prefix)/share/man/man1/mysql.1
 ```
 
-### <span id="jobs-toc-heading-24" data-jobs-toc="v2">4.2、安装目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-25" data-jobs-toc="v2">4.2、安装目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```bash
 ➜  ~ brew list mysql
@@ -553,7 +508,7 @@ $(brew --prefix)/Cellar/mysql/8.0.32/support-files/ (3 files)
 $(brew --prefix)/Cellar/mysql
 ```
 
-### <span id="jobs-toc-heading-25" data-jobs-toc="v2">4.3、存放数据的物理文件目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-26" data-jobs-toc="v2">4.3、存放数据的物理文件目录 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> show global variables like "%datadir%" ;  
@@ -566,7 +521,7 @@ mysql> show global variables like "%datadir%" ;
 1 row in set (0.02 sec)
 ```
 
-## <span id="jobs-toc-heading-26" data-jobs-toc="v2">5、 MySql 用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-27" data-jobs-toc="v2">5、 MySql 用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
@@ -600,7 +555,7 @@ mysql> create database Test_db;use Test_db;
 source ~/Desktop/Test_db.sql 
 ```
 
-### <span id="jobs-toc-heading-27" data-jobs-toc="v2">5.1、显示全部用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-28" data-jobs-toc="v2">5.1、显示全部用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *USE mysql;select user,host from user;*
 
@@ -623,7 +578,7 @@ mysql> select user,host from user;
 5 rows in set (0.04 sec)
 ```
 
-### <span id="jobs-toc-heading-28" data-jobs-toc="v2">5.2、显示当前用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-29" data-jobs-toc="v2">5.2、显示当前用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> select user();
@@ -635,7 +590,7 @@ mysql> select user();
 1 row in set (0.00 sec)
 ```
 
-### <span id="jobs-toc-heading-29" data-jobs-toc="v2">5.3、新建用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-30" data-jobs-toc="v2">5.3、新建用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 命令格式：mysql>
@@ -688,11 +643,11 @@ SHOW GRANTS FOR 'username'@'hostname';
 GRANT permission ON database.table TO 'username'@'hostname';
 ```
 
-### <span id="jobs-toc-heading-30" data-jobs-toc="v2">5.4、授权 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-31" data-jobs-toc="v2">5.4、授权 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 [Mysql 查看用户授予的权限](https://www.cnblogs.com/kerrycode/p/7423850.html)
 
-#### <span id="jobs-toc-heading-31" data-jobs-toc="v2">5.4.1、用户授权 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-32" data-jobs-toc="v2">5.4.1、用户授权 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 命令格式：
@@ -705,7 +660,7 @@ databasename：数据库名
 tablename：表名，如果要授予该用户对所有数据库和表的相应操作权限则可用*表示，如*.*
 ```
 
-##### <span id="jobs-toc-heading-32" data-jobs-toc="v2">5.4.1.1、加库权限 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+##### <span id="jobs-toc-heading-33" data-jobs-toc="v2">5.4.1.1、加库权限 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **注意：这个地方是`localhost`**
 
@@ -714,7 +669,7 @@ mysql> GRANT ALL PRIVILEGES ON *.* TO 'Jobs'@'localhost';
 Query OK, 0 rows affected (0.00 sec)
 ```
 
-##### <span id="jobs-toc-heading-33" data-jobs-toc="v2">5.4.1.2、加表权限 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+##### <span id="jobs-toc-heading-34" data-jobs-toc="v2">5.4.1.2、加表权限 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **注意：这个地方是`localhost`**
 
@@ -723,13 +678,13 @@ mysql> GRANT SELECT,INSERT,UPDATE,DELETE ON *.* TO 'Jobs'@'localhost';
 Query OK, 0 rows affected (0.00 sec)
 ```
 
-#### <span id="jobs-toc-heading-34" data-jobs-toc="v2">5.4.2、用户权限查询 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-35" data-jobs-toc="v2">5.4.2、用户权限查询 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> SHOW GRANTS FOR 'Jobs'@'localhost';
 ```
 
-### <span id="jobs-toc-heading-35" data-jobs-toc="v2">5.5、删除用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-36" data-jobs-toc="v2">5.5、删除用户 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 命令格式：
@@ -738,13 +693,13 @@ drop user 'username'@'host';
 mysql> drop user 'Jobs'@'localhost';
 ```
 
-### <span id="jobs-toc-heading-36" data-jobs-toc="v2">5.6、误删 root 用户的解决办法❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-37" data-jobs-toc="v2">5.6、误删 root 用户的解决办法❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
 [CSDN/mysql 删除root用户_mysql误删root用户解决办法](https://blog.csdn.net/weixin_42521856/article/details/113152530)
 
-#### <span id="jobs-toc-heading-37" data-jobs-toc="v2">5.6.1、运行脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-38" data-jobs-toc="v2">5.6.1、运行脚本 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```shell
 # shell: bash
@@ -782,7 +737,7 @@ echo "不需要验证密码，直接登录 mysql"
 mysql -p   
 ```
 
-#### <span id="jobs-toc-heading-38" data-jobs-toc="v2">5.6.2、以系统用户名进行登录 Mysql ，并执行相关 sql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+#### <span id="jobs-toc-heading-39" data-jobs-toc="v2">5.6.2、以系统用户名进行登录 Mysql ，并执行相关 sql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql -p
@@ -792,7 +747,7 @@ mysql> insert into user set user='root',ssl_cipher=",x509_issuer=",x509_subject=
 mysql> update user set Host='localhost',select_priv='y', insert_priv='y',update_priv='y', Alter_priv='y',delete_priv='y',create_priv='y',drop_priv='y',reload_priv='y',shutdown_priv='y',Process_priv='y',file_priv='y',grant_priv='y',References_priv='y',index_priv='y',create_user_priv='y',show_db_priv='y',super_priv='y',create_tmp_table_priv='y',Lock_tables_priv='y',execute_priv='y',repl_slave_priv='y',repl_client_priv='y',create_view_priv='y',show_view_priv='y',create_routine_priv='y',alter_routine_priv='y',create_user_priv='y' where user='root';  
 ```
 
-### <span id="jobs-toc-heading-39" data-jobs-toc="v2">5.7、更改 MySql 数据库用户名 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-40" data-jobs-toc="v2">5.7、更改 MySql 数据库用户名 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql -u root -p
@@ -806,7 +761,7 @@ mysql> flush privileges;    // 刷新权限【一定要这一步，否则不成�
 mysql> exit
 ```
 
-## <span id="jobs-toc-heading-40" data-jobs-toc="v2">6、MySql 密码修改 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-41" data-jobs-toc="v2">6、MySql 密码修改 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
@@ -816,7 +771,7 @@ mysql> exit
 
 **温馨提示：无密码状态，不能用任何客户端链接成功**
 
-### <span id="jobs-toc-heading-41" data-jobs-toc="v2">6.1、修改非 root 账户对应的密码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-42" data-jobs-toc="v2">6.1、修改非 root 账户对应的密码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 举例：
@@ -824,7 +779,7 @@ mysql> exit
 mysql> ALTER USER 'Jobs'@'%' IDENTIFIED BY '123456';
 ```
 
-### <span id="jobs-toc-heading-42" data-jobs-toc="v2">6.2、修改 root 账户对应的密码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-43" data-jobs-toc="v2">6.2、修改 root 账户对应的密码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 一般情况下，新安装的mysql的root账户是没有密码的
@@ -833,7 +788,7 @@ mysql> alter user 'root'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
 mysql> flush privileges;
 ```
 
-### <span id="jobs-toc-heading-43" data-jobs-toc="v2">6.2、通过修改 MySql 的配置文件`my.cnf`来修改密码【附脚本】❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-44" data-jobs-toc="v2">6.2、通过修改 MySql 的配置文件`my.cnf`来修改密码【附脚本】❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```javascript
 资料来源
@@ -932,7 +887,7 @@ owners.
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 ```
 
-### <span id="jobs-toc-heading-44" data-jobs-toc="v2">6.3、MySql 的密码策略❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-45" data-jobs-toc="v2">6.3、MySql 的密码策略❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *查看密码管理策略*
 
@@ -1000,7 +955,7 @@ mysql> flush privileges;
 brew services restart mysql
 ```
 
-## <span id="jobs-toc-heading-45" data-jobs-toc="v2">7、查看 MySql 数据库物理文件存放位置❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-46" data-jobs-toc="v2">7、查看 MySql 数据库物理文件存放位置❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```javascript
 资料来源
@@ -1023,7 +978,7 @@ mysql> show global variables like "%datadir%" ;
 open $(brew --prefix)/var/mysql/
 ```
 
-## <span id="jobs-toc-heading-46" data-jobs-toc="v2">8、命令行建库（test_jobs）建表（user_time_login_stat） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-47" data-jobs-toc="v2">8、命令行建库（test_jobs）建表（user_time_login_stat） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> CREATE TABLE user_time_login_stat ( id int NOT NULL AUTO_INCREMENT,  PRIMARY KEY (id)) ;
@@ -1037,13 +992,13 @@ Query OK, 0 rows affected (0.01 sec)
 $(brew --prefix)/var/mysql/test_jobs/user_time_login_stat.ibd
 ```
 
-## <span id="jobs-toc-heading-47" data-jobs-toc="v2">9、MySql 日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-48" data-jobs-toc="v2">9、MySql 日志 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
 [CSDN/mysql 查看日志和启动日志](https://blog.csdn.net/Kirito_j/article/details/82714515)
 
-### <span id="jobs-toc-heading-48" data-jobs-toc="v2">9.1、Mysql 有以下几种日志👇🏻 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-49" data-jobs-toc="v2">9.1、Mysql 有以下几种日志👇🏻 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 错误日志   |     -log-err      |
 | :--------- | :---------------: |
@@ -1052,7 +1007,7 @@ $(brew --prefix)/var/mysql/test_jobs/user_time_login_stat.ibd
 | 更新日志   |    -log-update    |
 | 二进制日志 |     -log-bin      |
 
-### <span id="jobs-toc-heading-49" data-jobs-toc="v2">9.2、日志的查询 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-50" data-jobs-toc="v2">9.2、日志的查询 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *查看日志*
 
@@ -1084,7 +1039,7 @@ mysql> show master status;
 mysql> show master logs; 
 ```
 
-## <span id="jobs-toc-heading-50" data-jobs-toc="v2">10、MySql 和 Shell 命令的互相调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-51" data-jobs-toc="v2">10、MySql 和 Shell 命令的互相调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *资料来源*
 
@@ -1092,7 +1047,7 @@ mysql> show master logs;
 
 [CSDN/在mysql中执行shell命令](https://blog.csdn.net/wocjj/article/details/7459033)
 
-### <span id="jobs-toc-heading-51" data-jobs-toc="v2">10.1、在 Shell 中执行 MySql 相关查询 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-52" data-jobs-toc="v2">10.1、在 Shell 中执行 MySql 相关查询 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *通过参数-e*
 
@@ -1100,7 +1055,7 @@ mysql> show master logs;
 mysql -uroot -p -e "show databases"
 ```
 
-### <span id="jobs-toc-heading-52" data-jobs-toc="v2">10.2、在 MySql 命令行中执行 Shell 相关命令 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-53" data-jobs-toc="v2">10.2、在 MySql 命令行中执行 Shell 相关命令 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *system + 系统shell命令（不需要分号） 或者 `\! 系统shell命令`*
 
@@ -1109,7 +1064,7 @@ mysql> system date
 mysql> system pwd
 ```
 
-### <span id="jobs-toc-heading-53" data-jobs-toc="v2">10.3、MySql 执行外部`x.sql` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-54" data-jobs-toc="v2">10.3、MySql 执行外部`x.sql` <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *关键词：`source`*
 
@@ -1117,7 +1072,7 @@ mysql> system pwd
 mysql> source ~/Desktop/test.sql 
 ```
 
-## <span id="jobs-toc-heading-54" data-jobs-toc="v2">11、命令行使用 MySql ❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-55" data-jobs-toc="v2">11、命令行使用 MySql ❤️ <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 *说明：此例中存在一个名为`Test_db`的数据库，库下面存在一张名为`user_tbl`的表*
 
@@ -1138,7 +1093,7 @@ CREATE TABLE IF NOT EXISTS `Test_db`.`user_tbl` (
  COMMENT = '用户表'
 ```
 
-### <span id="jobs-toc-heading-55" data-jobs-toc="v2">11.1、 显示所有的数据库（注意：`databases` 是复数末尾要加`s`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-56" data-jobs-toc="v2">11.1、 显示所有的数据库（注意：`databases` 是复数末尾要加`s`） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **关键词`show`**
 
@@ -1146,7 +1101,7 @@ CREATE TABLE IF NOT EXISTS `Test_db`.`user_tbl` (
 mysql> show databases;
 ```
 
-### <span id="jobs-toc-heading-56" data-jobs-toc="v2">11.2、删除名为`test`的数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-57" data-jobs-toc="v2">11.2、删除名为`test`的数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **关键词`drop`**
 
@@ -1154,7 +1109,7 @@ mysql> show databases;
 mysql> drop test database;
 ```
 
-### <span id="jobs-toc-heading-57" data-jobs-toc="v2">11.3、创建名为`test`的数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-58" data-jobs-toc="v2">11.3、创建名为`test`的数据库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **关键词`create`**
 
@@ -1162,7 +1117,7 @@ mysql> drop test database;
 mysql> create database test;
 ```
 
-### <span id="jobs-toc-heading-58" data-jobs-toc="v2">11.4、使用用名为`test`的数据库（可以不用 `;`结尾） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-59" data-jobs-toc="v2">11.4、使用用名为`test`的数据库（可以不用 `;`结尾） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **关键词`use`**
 
@@ -1170,7 +1125,7 @@ mysql> create database test;
 use test;
 ```
 
-### <span id="jobs-toc-heading-59" data-jobs-toc="v2">11.5、查看数据库`test`名下有什么表（当前只有一张名为`user`的表） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-60" data-jobs-toc="v2">11.5、查看数据库`test`名下有什么表（当前只有一张名为`user`的表） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **关键词`show`**
 
@@ -1186,7 +1141,7 @@ mysql> show tables;
 1 row in set (0.00 sec)
 ```
 
-### <span id="jobs-toc-heading-60" data-jobs-toc="v2">11.6、查看数据表`user`的表结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-61" data-jobs-toc="v2">11.6、查看数据表`user`的表结构 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **关键词`describe`**
 
@@ -1203,15 +1158,15 @@ mysql> describe user;
 4 rows in set (0.01 sec)
 ```
 
-## <span id="jobs-toc-heading-61" data-jobs-toc="v2">12、Go语言操作（增删改查）数据库（举例） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-62" data-jobs-toc="v2">12、Go语言操作（增删改查）数据库（举例） <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
-### <span id="jobs-toc-heading-62" data-jobs-toc="v2">12.1、新建用户（账:Jobs;密:Jobs295060456） + 授权（库 + 表）+ 刷新 + 查询 + 建库（Test_db）用库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-63" data-jobs-toc="v2">12.1、新建用户（账:Jobs;密:Jobs295060456） + 授权（库 + 表）+ 刷新 + 查询 + 建库（Test_db）用库 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 mysql> select user();FLUSH privileges;CREATE USER 'Jobs'@'localhost' IDENTIFIED BY 'Jobs295060456';GRANT ALL PRIVILEGES ON *.* TO 'Jobs'@'localhost';GRANT SELECT,INSERT,UPDATE,DELETE ON *.* TO 'Jobs'@'localhost';USE mysql;select user,host from user;FLUSH privileges;create database Test_db;use Test_db;
 ```
 
-### <span id="jobs-toc-heading-63" data-jobs-toc="v2">12.2、Test_db.sql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-64" data-jobs-toc="v2">12.2、Test_db.sql <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```mysql
 create database Test_db;use Test_db;
@@ -1228,7 +1183,7 @@ CREATE TABLE IF NOT EXISTS `Test_db`.`user_tbl` (
  COMMENT = '用户表'
 ```
 
-### <span id="jobs-toc-heading-64" data-jobs-toc="v2">12.3、Go语言代码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-65" data-jobs-toc="v2">12.3、Go语言代码 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 ```go
 package main
@@ -1334,7 +1289,7 @@ func queryDelete() {
 }
 ```
 
-## <span id="jobs-toc-heading-65" data-jobs-toc="v2">13、一些插件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+## <span id="jobs-toc-heading-66" data-jobs-toc="v2">13、一些插件 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 **语法提示且高亮**
 
@@ -1352,5 +1307,59 @@ brew install mycli
 
 mycli -u Jobs -h localhost -p password --database db_book
 ```
+
+## 14、<span id="章节索引">章节索引</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
+
+- [MacOS（本机）- MySql](#macos本机--mysql)
+  - [1、卸载 和 删除 MySql](#1卸载-和-删除-mysql)
+    - [1.1、清除程序体](#11清除程序体)
+    - [1.2、清除数据库物理实体文件](#12清除数据库物理实体文件)
+  - [2、多种方式安装和管理 MySql](#2多种方式安装和管理-mysql)
+    - [2.1、用 brew 容器管理 MySql❤️](#21用-brew-容器管理-mysql️)
+    - [2.2、从官网下载 MySql 直接安装在本机（未验证）](#22从官网下载-mysql-直接安装在本机未验证)
+    - [2.3、用 `Macport`/`brew`/`MySql` 官网下载直接安装到本机的区别](#23用-macportbrewmysql-官网下载直接安装到本机的区别)
+    - [2.4、查询本机的 MySql 的版本号，以及用什么容器进行下载管理](#24查询本机的-mysql-的版本号以及用什么容器进行下载管理)
+    - [2.5、关于版本号](#25关于版本号)
+    - [2.6、查询本机的 MySql 的 PID](#26查询本机的-mysql-的-pid)
+    - [2.7、`mysql`与`mysqld`](#27mysql与mysqld)
+    - [2.8、登录 Mysql](#28登录-mysql)
+    - [2.9、MySql 常见报错分析（欢迎补充）❤️](#29mysql-常见报错分析欢迎补充️)
+  - [3、关于 Mysql 配置文件 `my.cnf`](#3关于-mysql-配置文件-mycnf)
+    - [3.1、修改 Mysql 配置文件 `my.cnf` 的脚本](#31修改-mysql-配置文件-mycnf-的脚本)
+  - [4、查询本机的 MySql 的路径](#4查询本机的-mysql-的路径)
+    - [4.1、安装路径](#41安装路径)
+    - [4.2、安装目录](#42安装目录)
+    - [4.3、存放数据的物理文件目录](#43存放数据的物理文件目录)
+  - [5、 MySql 用户](#5-mysql-用户)
+    - [5.1、显示全部用户](#51显示全部用户)
+    - [5.2、显示当前用户](#52显示当前用户)
+    - [5.3、新建用户](#53新建用户)
+    - [5.4、删除新建的用户](#54删除新建的用户)
+    - [5.5、误删root用户的解决办法](#55误删root用户的解决办法)
+    - [5.6、授权给新建的用户](#56授权给新建的用户)
+    - [5.7、设置与更改用户密码](#57设置与更改用户密码)
+    - [5.8、更改 MySql 数据库用户名](#58更改-mysql-数据库用户名)
+  - [6、MySql 密码](#6mysql-密码)
+    - [6.1、MySql 忘记密码🌛](#61mysql-忘记密码)
+    - [6.2、通过修改 MySql 的配置文件`my.cnf`来修改密码【附脚本】❤️](#62通过修改-mysql-的配置文件mycnf来修改密码附脚本️)
+    - [6.3、MySql 无密码状态的密码设置](#63mysql-无密码状态的密码设置)
+    - [6.4、MySql 的密码策略❤️](#64mysql-的密码策略️)
+  - [7、查看 MySql 数据库物理文件存放位置❤️](#7查看-mysql-数据库物理文件存放位置️)
+  - [8、命令行建库（test\_jobs）建表（user\_time\_login\_stat）](#8命令行建库test_jobs建表user_time_login_stat)
+  - [9、MySql 日志](#9mysql-日志)
+    - [9.1、Mysql 有以下几种日志👇🏻](#91mysql-有以下几种日志)
+    - [9.2、日志的查询](#92日志的查询)
+  - [10、MySql 和 Shell 命令的互相调用](#10mysql-和-shell-命令的互相调用)
+    - [10.1、在 Shell 中执行 MySql 相关查询](#101在-shell-中执行-mysql-相关查询)
+    - [10.2、在 MySql 命令行中执行 Shell 相关命令](#102在-mysql-命令行中执行-shell-相关命令)
+    - [10.3、MySql 执行外部`x.sql`](#103mysql-执行外部xsql)
+  - [11、命令行使用 MySql](#11命令行使用-mysql)
+    - [11.1、 显示所有的数据库（注意：`databases` 是复数末尾要加`s`）](#111-显示所有的数据库注意databases-是复数末尾要加s)
+    - [11.2、删除名为`test`的数据库](#112删除名为test的数据库)
+    - [11.3、创建名为`test`的数据库](#113创建名为test的数据库)
+    - [11.4、使用用名为`test`的数据库（可以不用 `;`结尾）](#114使用用名为test的数据库可以不用-结尾)
+    - [11.5、查看数据库`test`名下有什么表（当前只有一张名为`user`的表）](#115查看数据库test名下有什么表当前只有一张名为user的表)
+    - [11.6、查看数据表`user`的表结构](#116查看数据表user的表结构)
+  - [12、一些插件](#12一些插件)
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

@@ -19,6 +19,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：20（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 这里记录 [**Golang**](https://go.dev/) 使用 [**GORM**](https://gorm.io/) 操作 [**MySQL**](https://www.mysql.com) 的最小依赖准备命令，适合在新建示例工程或修复依赖时快速查阅。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

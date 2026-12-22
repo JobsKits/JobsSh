@@ -1,6 +1,10 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 <span id="前言">前言</span>
+
+> 当前总行数：61（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 【❤️golang的环境配置】
 GO111MODULE=""
 GOARCH="arm64"

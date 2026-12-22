@@ -18,12 +18,14 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > **目的：** 资源管理器扩展名显示。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - Windows没有Finder逐文件隐藏扩展名属性。明确展示全局范围后，可hide/show设置当前用户Explorer HideFileExt，YES确认并保存原值；保留真实文件名，不重命名。重新打开资源管理器窗口后查看，运行反向选项恢复。
 - [PowerShell入口](<./【WindowsOS】文件扩展名显示.ps1>)；只读检查：`& .\【WindowsOS】文件扩展名显示.ps1 -Check`。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 最低声明环境：[**Windows**](https://www.microsoft.com/windows) 10 x64、[**Windows PowerShell**](https://learn.microsoft.com/powershell/) 5.1；具体工具与服务依赖见[平台说明](../README.md)。最低系统 build 与 x64 实机仍待验。
 - 双击本包 `【WindowsOS】文件扩展名显示.cmd`，或在 PowerShell 使用 `& .\【WindowsOS】文件扩展名显示.ps1`；带 `-Check` 只读检查，不安装、不启动业务、不写业务文件。

@@ -37,9 +37,15 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-交互终端的首屏自述使用绿色，直接按回车继续。输入文字或空格后会重新提示，按 `Ctrl+C` 或结束输入可取消。业务选项和危险操作另行确认。无颜色终端使用纯文本。
+> 当前总行数：120（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
 保留的 [**macOS**](https://www.apple.com/macos/) [**Zsh**](https://www.zsh.org/) 环境、服务和文件处理入口。 每个独立脚本按其内置自述和源码定位目标；先阅读流程，确认路径后再运行。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">双平台入口</span><!-- jobs-toc:heading-end -->
+
+交互终端的首屏自述使用绿色，直接按回车继续。输入文字或空格后会重新提示，按 `Ctrl+C` 或结束输入可取消。业务选项和危险操作另行确认。无颜色终端使用纯文本。
+
+
 
 入口统一先显示内置用途和影响范围，再等待回车确认。安装、升级直接回车跳过，非空输入执行；卸载、删除、数据重置及敏感配置必须精确输入 `YES`。无交互输入或 EOF 停止，依赖失败不继续后续业务。
 
@@ -50,6 +56,10 @@
 | 路径与副本 | 脚本资源按自身真实路径定位；分类入口指向仓内主实现，移动仓库后仍可解析。 |
 | 数据保护 | 图片不覆盖既有输出；工程不覆盖既有目录；系统配置和数据库变更先保留备份。 |
 | 日志与失败 | 自述确认后创建私有日志；URL 凭据与查询参数在展示中脱敏，失败返回非零退出码。 |
+
+原脚本包和资源位于[MacOS](./Sh@MacOS/README.md)；Windows对照实现位于[WindowsOS](./Sh@WindowsOS/README.md)，使用PowerShell 5.1+与可双击CMD。Apple模拟器、Xcode与macOS专属权限工具保留在MacOS。Windows安装、服务和配置变更均先说明目标并按提示确认，实际平台验收状态见Windows说明。
+
+## 一、<span id="repository-layout">目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 上层 `JobsGenesis` 的实际登记如下，`path` 是本地目录，`url` 使用真实远端仓名：
 
@@ -66,12 +76,6 @@
 | `git@gitee.com:JobsGo/JobsGenesis.git` | `git@gitee.com:JobsGo/JobsSh.git` |
 
 相对地址跟随父仓线路；目标平台必须已有本仓及父仓固定指针引用的提交。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">双平台入口</span><!-- jobs-toc:heading-end -->
-
-原脚本包和资源位于[MacOS](./Sh@MacOS/README.md)；Windows对照实现位于[WindowsOS](./Sh@WindowsOS/README.md)，使用PowerShell 5.1+与可双击CMD。Apple模拟器、Xcode与macOS专属权限工具保留在MacOS。Windows安装、服务和配置变更均先说明目标并按提示确认，实际平台验收状态见Windows说明。
-
-## 一、<span id="repository-layout">目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 下面按平台目录与 MacOS 保留包列出真实文件与目录；包内主脚本由下方完整名称直接进入。
 

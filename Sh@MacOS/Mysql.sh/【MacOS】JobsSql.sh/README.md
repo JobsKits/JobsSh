@@ -30,19 +30,9 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
-`【MacOS】JobsSql.sh` 用于安装或升级 [**MySQL**](https://dev.mysql.com/doc/)，按需启动服务和进入 root 交互客户端。已有数据库和认证配置保持启用；不会修改 Cellar 模板或写入 `skip-grant-tables`。主脚本可独立运行；本 `README.md` 用于运行前阅读，运行时自述直接写在脚本中。
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
 
-来源日志会在真实下载/升级前显示对象、当前软件源和目标。包管理器的最终下载地址由 `brew` 自己解析，不预先猜测；日志显示副本会脱敏，并列出当前 API、Bottle、Artifact 域名与 `brew config` 报告的来源覆盖项。未覆盖来源时示例：
-
-```text
-━━━━━━━━━━ 来源 ━━━━━━━━━━
-对象：mysql 安装
-来源地址：Homebrew 当前生效软件源；最终包下载地址待 brew 解析
-目标位置：当前 brew --prefix 返回的真实前缀
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-Formula API：https://formulae.brew.sh/api
-Bottle 域名：https://ghcr.io/v2/homebrew/core
-```
+`【MacOS】JobsSql.sh` 用于安装或升级 [**MySQL**](https://dev.mysql.com/doc/)，按需启动服务和进入 root 交互客户端。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
@@ -70,6 +60,20 @@ Bottle 域名：https://ghcr.io/v2/homebrew/core
 - 涉及安装、更新或升级时，以脚本终端提示为准；直接回车应表示跳过。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+已有数据库和认证配置保持启用；不会修改 Cellar 模板或写入 `skip-grant-tables`。主脚本可独立运行；本 `README.md` 用于运行前阅读，运行时自述直接写在脚本中。
+
+来源日志会在真实下载/升级前显示对象、当前软件源和目标。包管理器的最终下载地址由 `brew` 自己解析，不预先猜测；日志显示副本会脱敏，并列出当前 API、Bottle、Artifact 域名与 `brew config` 报告的来源覆盖项。未覆盖来源时示例：
+
+```text
+━━━━━━━━━━ 来源 ━━━━━━━━━━
+对象：mysql 安装
+来源地址：Homebrew 当前生效软件源；最终包下载地址待 brew 解析
+目标位置：当前 brew --prefix 返回的真实前缀
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+Formula API：https://formulae.brew.sh/api
+Bottle 域名：https://ghcr.io/v2/homebrew/core
+```
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、双击运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

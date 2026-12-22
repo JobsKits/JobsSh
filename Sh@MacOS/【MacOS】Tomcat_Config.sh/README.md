@@ -30,7 +30,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 检查并管理真正的 [**Apache Tomcat**](https://tomcat.apache.org/)；使用 [**Homebrew**](https://brew.sh/) 安装及管理用户级服务。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 按选择安装或升级 Tomcat；查询、启动或停止用户级服务，不调用 `apachectl`。
 
@@ -39,8 +43,6 @@
 | 操作顺序 | 检查 Homebrew / Tomcat / Java → 可选安装升级 → 回车仅查询；`start` 启动；`stop` 停止。 |
 | 交互 | 自述回车继续；安装升级回车跳过；服务操作仅接受回车、start、stop。 |
 | 依赖 | Homebrew → Tomcat / OpenJDK，使用真实 catalina 命令复检。 |
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 检查并管理真正的 [**Apache Tomcat**](https://tomcat.apache.org/)；使用 [**Homebrew**](https://brew.sh/) 安装及管理用户级服务。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。

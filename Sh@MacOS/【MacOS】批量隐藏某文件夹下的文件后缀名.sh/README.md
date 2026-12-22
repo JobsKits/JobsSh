@@ -30,7 +30,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：40（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 批量隐藏或恢复 [**Finder**](https://support.apple.com/guide/mac-help/get-to-know-the-finder-mchlp2605/mac) 中的文件扩展名显示。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 仅改变普通文件的显示属性，不更名、不改正文；排除开发缓存、第三方目录和符号链接。
 
@@ -39,8 +43,6 @@
 | 操作顺序 | 拖入多个目录 → 回车隐藏 / `show` 恢复 → NUL 遍历 → 汇总失败。 |
 | 交互 | 自述回车继续；模式回车隐藏，输入 show 恢复。 |
 | 范围 | 仅改变普通文件的显示属性，不更名、不改正文；排除开发缓存、第三方目录和符号链接。 |
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 批量隐藏或恢复 [**Finder**](https://support.apple.com/guide/mac-help/get-to-know-the-finder-mchlp2605/mac) 中的文件扩展名显示。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。

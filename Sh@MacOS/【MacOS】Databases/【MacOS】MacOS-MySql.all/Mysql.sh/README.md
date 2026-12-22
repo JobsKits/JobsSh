@@ -30,6 +30,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：30（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `Mysql.sh` 是指向仓库根目录 [`../../../Mysql.sh/`](../../../Mysql.sh/) 的相对目录符号链接，用于从数据库分类进入 [**MySQL**](https://www.mysql.com/) 脚本集合。它负责导航，不是可执行的 Shell 脚本。移动或克隆时须保留整个仓库的相对目录结构。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

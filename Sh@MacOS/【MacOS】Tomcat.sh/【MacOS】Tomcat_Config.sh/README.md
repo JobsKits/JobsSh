@@ -30,6 +30,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：29（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】Tomcat_Config.sh` 是当前分类目录中的相对符号链接，统一运行 [`../../【MacOS】Tomcat_Config.sh/【MacOS】Tomcat_Config.sh`](../../【MacOS】Tomcat_Config.sh/【MacOS】Tomcat_Config.sh)。用途、依赖、风险和交互以[主脚本说明](../../【MacOS】Tomcat_Config.sh/README.md)为准；本入口复用主脚本的内置自述和确认，不保存第二份实现。移动或克隆时须保留整个仓库的相对目录结构。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

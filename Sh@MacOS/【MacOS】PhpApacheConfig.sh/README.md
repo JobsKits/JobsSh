@@ -30,25 +30,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】PhpApacheConfig.sh` 按 [**Homebrew**](https://brew.sh/) 实际前缀检查 [**PHP**](https://www.php.net/) 与 [**Apache HTTP Server**](https://httpd.apache.org/)，配置 PHP 模块并按确认管理用户登录服务。主脚本可独立运行，内置自述不依赖本 `README.md`，运行前先阅读影响范围。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 关注点 | 真实行为 |
 | --- | --- |
 | 依赖 | 仅维护 `php` 与 `httpd`；OpenSSL 等依赖交给 Homebrew 解析，不添加第三方 tap。 |
 | 配置 | 先验证原配置和临时完整配置，再备份写入 `Jobs PHP Apache` 块；已有外部 PHP LoadModule 时停止。 |
 | 服务 | 启动/重启登录服务必须输入 `YES`；保留原有端口，不自动切换到 80。 |
-
-下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
-
-```text
-━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
-📦 对象：php / httpd
-📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
-📂 目标位置：当前环境解析出的实际安装位置
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 需要为本地开发准备 PHP / Apache，并把 PHP 请求交给 Apache 模块处理。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。
@@ -76,6 +68,16 @@
 - 持久配置、系统目录和旧版清理必须精确输入 `YES`；EOF 立即停止。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
+
+```text
+━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
+📦 对象：php / httpd
+📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
+📂 目标位置：当前环境解析出的实际安装位置
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、双击运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

@@ -30,7 +30,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 向明确选择的现有普通文件追加一行文本，先备份、再核对并写回。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 精确输入 `YES` 才写回目标；必要时请求管理员权限，不关闭 SIP，不借桌面副本覆盖原文件。
 
@@ -39,8 +43,6 @@
 | 操作顺序 | 选择文件 → 输入内容 → `YES` → 同目录备份 → 并发检查 → 写回和校验。 |
 | 交互 | 自述回车继续；确认目标和文本后必须精确输入 YES 才写回。 |
 | 范围 | 精确输入 `YES` 才写回目标；必要时请求管理员权限，不关闭 SIP，不借桌面副本覆盖原文件。 |
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 向明确选择的现有普通文件追加一行文本，先备份、再核对并写回。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。

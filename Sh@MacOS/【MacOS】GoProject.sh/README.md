@@ -30,7 +30,11 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：43（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 创建独立的 [**Go**](https://go.dev/) module 和 [**Gin**](https://gin-gonic.com/) `/ping` 示例，选择后再下载依赖、校验或运行。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 新建所选父目录下的工程；拒绝已有目标，不修改 `GOPATH` 或 Shell 启动配置。
 
@@ -39,8 +43,6 @@
 | 操作顺序 | 输入父目录 → 工程名 / module / 文件名 → 生成骨架 → 可选 `go mod tidy`、`go test`、`go run`。 |
 | 交互 | 自述回车继续；安装、升级、下载和运行均回车跳过、非空执行。 |
 | 依赖 | Homebrew → Go / gofmt；Gin 依赖在选择下载后由 Go module 解析。 |
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 创建独立的 [**Go**](https://go.dev/) module 和 [**Gin**](https://gin-gonic.com/) `/ping` 示例，选择后再下载依赖、校验或运行。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。

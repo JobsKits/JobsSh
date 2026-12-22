@@ -770,6 +770,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -1320,7 +1322,7 @@ jobs_brew_system_prefix() {
 jobs_brew_choose_installation() {
   local answer="" system_prefix
   system_prefix="$(jobs_brew_system_prefix)" || fail '不支持的 CPU 架构。'
-  jobs_prompt_output log "⚠ Homebrew 缺失或损坏，输入全大写 YES（区分大小写） 选择系统目录 $system_prefix；其它输入或回车选择 ${JOBS_HOMEBREW_INSTALL_PREFIX:-$HOME/.local/homebrew}。"
+  jobs_prompt_output --question log "⚠ Homebrew 缺失或损坏，输入全大写 YES（区分大小写） 选择系统目录 $system_prefix；其它输入或回车选择 ${JOBS_HOMEBREW_INSTALL_PREFIX:-$HOME/.local/homebrew}。"
   log '系统目录安装器可能请求管理员密码；用户目录不使用 sudo，非标准前缀的兼容性由 Homebrew 决定。'
   jobs_prompt_output --question print -n -r -- '➤ 安装路径选择：'
   IFS= read -r answer || fail '输入结束，未执行安装。'

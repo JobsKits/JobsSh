@@ -31,25 +31,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：45（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】关于Gem.sh` 检查 [**Ruby**](https://www.ruby-lang.org) / [**Gem**](https://rubygems.org/) 环境，查看软件源，并按确认维护用户源、RubyGems 本体、已安装 Gem 和旧版本。主脚本可独立运行，内置自述不依赖本 `README.md`，运行前先阅读影响范围。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 关注点 | 真实行为 |
 | --- | --- |
 | 系统保护 | macOS 系统 Ruby / Gem 仅检查；不执行 `sudo`，不升级系统 RubyGems。 |
 | 软件源 | 回车保留、1 官方、2 Ruby China；输入 `YES` 后先备份 `.gemrc`，通过 RubyGems API 保留其它键。 |
 | 更新与清理 | RubyGems 与全部 Gem 更新分别回车跳过；删除旧 Gem 独立输入 `YES`。 |
-
-下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
-
-```text
-━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
-📦 对象：RubyGems
-📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
-📂 目标位置：当前环境解析出的实际安装位置
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 需要检查 Gem 运行环境、选择官方或 Ruby China 软件源，或维护用户 Ruby 中的 Gem。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。
@@ -73,6 +65,16 @@
 - 持久配置、系统目录和旧版清理必须精确输入 `YES`；EOF 立即停止。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
+
+```text
+━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
+📦 对象：RubyGems
+📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
+📂 目标位置：当前环境解析出的实际安装位置
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、双击运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

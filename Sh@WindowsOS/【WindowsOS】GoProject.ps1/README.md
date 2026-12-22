@@ -18,12 +18,14 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：13（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 > **目的：** Gin工程生成。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 可选install经[**winget**](https://learn.microsoft.com/windows/package-manager/winget/)安装/升级GoLang.Go；检查[**Go**](https://go.dev/) `go.exe`，输入父目录、工程名与module；拒绝覆盖，确认后创建main.go与go.mod，生成回环8080的/ping路由。按回车下载 Gin 依赖并运行 `go test`，校验成功后按回车可前台运行；Go缺失可用winget安装GoLang.Go。
 - [PowerShell入口](<./【WindowsOS】GoProject.ps1>)；只读检查：`& .\【WindowsOS】GoProject.ps1 -Check`。
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、运行与依赖 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 最低声明环境：[**Windows**](https://www.microsoft.com/windows) 10 x64、[**Windows PowerShell**](https://learn.microsoft.com/powershell/) 5.1；具体工具与服务依赖见[平台说明](../README.md)。最低系统 build 与 x64 实机仍待验。
 - 双击本包 `【WindowsOS】GoProject.cmd`，或在 PowerShell 使用 `& .\【WindowsOS】GoProject.ps1`；带 `-Check` 只读检查，不安装、不启动业务、不写业务文件。

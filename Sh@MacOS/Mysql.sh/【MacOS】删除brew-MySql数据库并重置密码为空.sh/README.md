@@ -30,6 +30,8 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：38（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】删除brew-MySql数据库并重置密码为空.sh` 用于为本机开发环境重建 [**MySQL**](https://dev.mysql.com/doc/) 数据目录和账户，使用 `--initialize-insecure` 创建空密码 `root@localhost`。旧数据整体移为同级备份，只有真实 socket 登录并核对数据目录成功后才报告完成。主脚本可独立运行；本 `README.md` 用于运行前阅读，运行时自述直接写在脚本中。
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->

@@ -18,6 +18,8 @@
 
 ## 🔥 <span id="前言">前言</span>
 
+> 当前总行数：12（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 Jobs Windows 工具公共函数；仅供各入口加载，不自动执行业务。；Jobs enter-choice emphasis is display-only; input and business decisions stay with callers.
 
 ## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、用途与调用 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
@@ -31,6 +33,6 @@ Jobs Windows 工具公共函数；仅供各入口加载，不自动执行业务�
 
 网页视频工具只在需要安装或主动升级 you-get 时查询 [Cloudflare](https://www.cloudflare.com/cdn-cgi/trace) 出口地区。仅确认在中国大陆时才比较 [PyPI](https://pypi.org/simple/you-get/) 与[清华镜像](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/)的公开包索引。大陆优先可用镜像。境外或地区未知时只测 PyPI，低速和网络中断重试也不使用大陆镜像。沿用用户已有 pip 设置和安装确认。
 
-语法、相对寻址及隔离行为验证结果见[脚本统一审查](<../../项目相关报告/脚本统一审查.md>)。本包不宣称真实安装、网络下载、服务或系统菜单已验收；失败与取消不得继续下游业务。
+语法、相对寻址及隔离行为验证结果见[脚本统一审查](<../../.项目相关报告/脚本统一审查.md>)。本包不宣称真实安装、网络下载、服务或系统菜单已验收；失败与取消不得继续下游业务。
 
 <a id="🔚" href="#前言" style="font-size:17px; color:green; font-weight:bold;">我是有底线的➤点我回到首页</a>

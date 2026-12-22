@@ -2,6 +2,10 @@
 
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
+## 🔥 前言
+
+> 当前总行数：41（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 *资料来源*
 
 [简书/Mac安装Golang和vscode](https://www.jianshu.com/p/7f9f73327fd8)

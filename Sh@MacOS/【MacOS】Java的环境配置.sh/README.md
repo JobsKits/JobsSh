@@ -30,25 +30,17 @@
 
 ## <span id="jobs-toc-heading-1" data-jobs-toc="v2">🔥 <font id=前言>前言</font></span><!-- jobs-toc:heading-end -->
 
+> 当前总行数：46（有效行，不计空行、以 # 开头的行和代码围栏行，代码正文计入）
+
 `【MacOS】Java的环境配置.sh` 检查现有 [**Java**](https://www.java.com/) JDK，按 [**Homebrew**](https://brew.sh/) 当前可用的 [**OpenJDK**](https://openjdk.org) 公式安装或升级，并按确认配置 `JAVA_HOME`。主脚本可独立运行，内置自述不依赖本 `README.md`，运行前先阅读影响范围。
+
+## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 | 关注点 | 真实行为 |
 | --- | --- |
 | 已有 JDK | 同时验证 `java -version` 与 `javac -version`；跳过管理时不引入 Homebrew。 |
 | 版本选择 | 展示当前 `openjdk` 公式；回车选择 `8`，`latest` 选择无版本后缀公式；以当前公式可用性为准。 |
 | 安装与配置 | 安装、升级或修复各自确认；用户 Shell 配置独立输入 `YES`，先备份再替换 `Jobs Java` 块。 |
-
-下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
-
-```text
-━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
-📦 对象：openjdk@8
-📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
-📂 目标位置：当前环境解析出的实际安装位置
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-## <span id="jobs-toc-heading-2" data-jobs-toc="v2">一、适用场景 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 
 - 需要检查现有 JDK、选择不同主版本，或为当前用户配置 Java 编译运行环境。
 - 希望通过可重复运行的 Shell 脚本减少手工命令遗漏。
@@ -76,6 +68,16 @@
 - 持久配置、系统目录和旧版清理必须精确输入 `YES`；EOF 立即停止。
 
 ## <span id="jobs-toc-heading-5" data-jobs-toc="v2">四、运行方式 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
+
+下面是来源日志格式示例；最终下载地址由包管理器解析后输出，不把元数据地址当成实际安装包：
+
+```text
+━━━━━━━━━━ 来源｜安装/更新 ━━━━━━━━━━
+📦 对象：openjdk@8
+📥 来源地址：当前生效的软件源（URL 凭据和查询参数脱敏）
+📂 目标位置：当前环境解析出的实际安装位置
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ### <span id="jobs-toc-heading-6" data-jobs-toc="v2">4.1、双击运行 <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a></span><!-- jobs-toc:heading-end -->
 

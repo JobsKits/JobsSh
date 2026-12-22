@@ -469,10 +469,11 @@ function Select-JobsFzfItems {
     foreach ($key in $environment.Keys) { if ([string]$key -match '^(?i:SOURCE_?TREE)') { throw 'Sourcetree 动作进程不能等待菜单；请按已声明的终端入口或明确参数执行。' } }
     $fzf = Ensure-JobsFzf
     $selected = New-Object 'Collections.Generic.HashSet[int]'
-    $query = ''; $position = 1
+    $query = ''; $position = 1 + [int]$Child.IsPresent + 3 * [int]$Multiple.IsPresent
     if ($null -ne $State) {
         if ($State.ContainsKey('Query')) { $query = [string]$State.Query }
         if ($State.ContainsKey('Position')) { $position = [Math]::Max(1, [int]$State.Position) }
+        if ($query) { $position = 1 } elseif ($Child -and $position -eq 1) { $position = 2 }
         if ($State.ContainsKey('Checked')) {
             foreach ($savedIndex in @($State.Checked)) {
                 if ([int]$savedIndex -ge 0 -and [int]$savedIndex -lt $Items.Count) { [void]$selected.Add([int]$savedIndex) }
@@ -481,7 +482,6 @@ function Select-JobsFzfItems {
     }
     while ($true) {
         $rows = New-Object 'Collections.Generic.List[string]'
-        $rows.Add("C`t× 取消本轮")
         if ($Child) { $rows.Add("B`t← 返回上一层") }
         if ($Multiple) {
             $rows.Add("K`t确认已勾选（$($selected.Count) 项）")
@@ -493,7 +493,7 @@ function Select-JobsFzfItems {
             if ($Multiple) { $display = $(if ($selected.Contains($index)) { '[✓] ' } else { '[ ] ' }) + $display }
             $rows.Add("D$index`t$display")
         }
-        $navigation = if ($Child) { '← 返回上一层' } else { '← 取消' }
+        $navigation = if ($Child) { '← 返回上一层' } else { '← 返回自述' }
         $header = if ($Multiple) { "↑/↓ 或 Tab 导航；回车勾选/取消，空格确认；$navigation；操作行回车执行；Esc / Ctrl+C 取消" } else { "↑/↓ 或 Tab 导航；回车确认；$navigation；Esc / Ctrl+C 取消" }
         $position = [Math]::Min($position, $rows.Count)
         $arguments = @('--no-multi', '--sync', '--layout=reverse', '--height=60%', '--border', '--delimiter', "`t", '--with-nth=2..', '--print-query', '--expect=left,shift-left,alt-left,ctrl-left,alt-shift-left,ctrl-shift-left,ctrl-alt-left,ctrl-alt-shift-left,space,enter', ('--bind=up:up,down:down,tab:down,shift-tab:up,start:pos(' + $position + ')'), ('--prompt=' + $Title + ' > '), ('--header=' + $header), ('--query=' + $query))
@@ -505,7 +505,17 @@ function Select-JobsFzfItems {
         if ($null -ne $State) { $State.Query = $query; $State.Checked = @($selected) }
         if ($key -cmatch '^(?:left|shift-left|alt-left|ctrl-left|alt-shift-left|ctrl-shift-left|ctrl-alt-left|ctrl-alt-shift-left)$') {
             if (-not [Console]::IsInputRedirected) { while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) } }
-            return [pscustomobject]@{ Action = $(if ($Child) { 'back' } else { 'cancel' }); Items = @() }
+            if ($Child) { return [pscustomobject]@{ Action = 'back'; Items = @() } }
+            if ([Console]::IsInputRedirected) { return [pscustomobject]@{ Action = 'cancel'; Items = @() } }
+            $intro = Get-Variable -Name jobsMenuIntro -ValueOnly -ErrorAction SilentlyContinue
+            if (-not $intro) { $intro = $Title }
+            Write-JobsEnterChoiceText $intro -ForegroundColor Green
+            do {
+                Write-JobsEnterChoiceText '按回车继续，Ctrl+C 取消：' -NoNewline -Question
+                $answer = [Console]::ReadLine()
+                if ($null -eq $answer) { return [pscustomobject]@{ Action = 'cancel'; Items = @() } }
+            } while ($answer.Length -ne 0)
+            continue
         }
         if ($result.Code -in @(1, 130)) { return [pscustomobject]@{ Action = 'cancel'; Items = @() } }
         if ($result.Code -ne 0) { throw ('fzf 选择失败，退出码：' + $result.Code) }
@@ -514,7 +524,6 @@ function Select-JobsFzfItems {
         $position = $rows.IndexOf($record) + 1
         if ($null -ne $State) { $State.Position = $position }
         $tag = ($record -split "`t", 2)[0]
-        if ($tag -ceq 'C') { return [pscustomobject]@{ Action = 'cancel'; Items = @() } }
         if ($tag -ceq 'B') { return [pscustomobject]@{ Action = 'back'; Items = @() } }
         if ($Multiple) {
             if ($tag -ceq 'K' -or $key -ceq 'space') {
@@ -742,7 +751,7 @@ function Invoke-JobsNative([string]$Executable, [string[]]$Arguments) {
     if ($logFailure) { throw $logFailure }
     if ($code -ne 0) { $failure=New-Object InvalidOperationException("$Executable 执行失败，退出码 $code");$failure.Data['JobsNativeOutput']=$diagnostic -join "`n";$failure.Data['JobsNativeCode']=$code;throw $failure }
 }
-# 动作表保留真实业务键；操作行由选择器解析，回车默认取消。
+# 动作表保留真实业务键；操作行由选择器解析，Esc 取消。
 function Select-JobsAction {
     param([string]$Title,[Collections.IDictionary]$Actions,[switch]$Child,[hashtable]$State=$null)
     $labels=@($Actions.Values)
@@ -967,7 +976,7 @@ function New-JobsMySQL([string]$Docker,[string]$Volume,[switch]$EmptyPassword) {
 }
 # 先选择动作，创建与启动才准备依赖，查询及删除不自愈。
 function Invoke-JobsMySQL {
-    $action=Select-JobsAction 'MySQL 管理（默认取消）' ([ordered]@{install='安装专属 MySQL';start='启动';stop='停止';status='查看状态';login='登录';logs='查看日志'})
+    $action=Select-JobsAction 'MySQL 管理' ([ordered]@{install='安装专属 MySQL';start='启动';stop='停止';status='查看状态';login='登录';logs='查看日志'})
     if(-not $action){return}
     $docker=Require-JobsDocker -Acquire:($action -in @('install','start'));$item=Get-JobsContainer $docker 'jobs-sh-mysql' 'JobsSh.MySQL'
     switch($action){
@@ -1028,7 +1037,7 @@ function Invoke-JobsMySQLRemove {
 }
 # 先形成工程计划，确认后创建源码，下载与运行保留独立门禁。
 function Invoke-JobsGoProject {
-    $action=Select-JobsAction 'Go 工具（默认取消）' ([ordered]@{create='创建 Gin 工程';install='安装 / 升级 Go 并验证'})
+    $action=Select-JobsAction 'Go 工具' ([ordered]@{create='创建 Gin 工程';install='安装 / 升级 Go 并验证'})
     if(-not $action){return}
     if($action -ceq 'install'){$null=Install-JobsWinget 'GoLang.Go';$go=Require-JobsCommand 'go.exe' -Probe @('version');Invoke-JobsNative $go @('version');return}
     $go=Require-JobsCommand 'go.exe' -Package 'GoLang.Go' -Probe @('version');Invoke-JobsNative $go @('version');$parent=Get-JobsPath '选择工程父目录' -Directory;$name=Read-JobsText '工程目录名'
@@ -1065,7 +1074,7 @@ func main() {
 }
 # 只转换首层 HEIC，保留原图与既有目标并逐项记录失败。
 function Invoke-JobsHEIC {
-    $action=Select-JobsAction 'HEIC 图片工具（默认取消）' ([ordered]@{convert='转换 HEIC 图片';install='安装 / 升级 ImageMagick 并验证'})
+    $action=Select-JobsAction 'HEIC 图片工具' ([ordered]@{convert='转换 HEIC 图片';install='安装 / 升级 ImageMagick 并验证'})
     if(-not $action){return}
     if($action -ceq 'install'){$null=Install-JobsWinget 'ImageMagick.ImageMagick';$magick=Require-JobsCommand 'magick.exe' -Probe @('-version');Invoke-JobsNative $magick @('-version');return}
     $magick=Require-JobsCommand 'magick.exe' -Package 'ImageMagick.ImageMagick' -Probe @('-version');$root=Get-JobsPath '选择 HEIC 输入目录（仅第一层）' -Directory;$output=Join-Path $root 'JPEG';$files=@(Get-ChildItem -LiteralPath $root -File|Where-Object{$_.Extension -ieq '.heic'})
@@ -1077,7 +1086,7 @@ function Invoke-JobsHEIC {
 }
 # 检查不写状态，配置前精确备份用户变量并保护恢复前提。
 function Invoke-JobsJava {
-    $action=Select-JobsAction 'Java 环境（默认取消）' ([ordered]@{check='只读检查';install='安装 / 升级 JDK 并验证';configure='配置用户环境';restore='恢复用户环境'})
+    $action=Select-JobsAction 'Java 环境' ([ordered]@{check='只读检查';install='安装 / 升级 JDK 并验证';configure='配置用户环境';restore='恢复用户环境'})
     if(-not $action){return}
     $state=Join-Path (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'JobsSh') 'Java';$backup=Join-Path $state 'environment.json'
     switch($action){
@@ -1102,7 +1111,7 @@ function Invoke-JobsJava {
 }
 # 先选动作，创建才获取运行依赖，容器必须属于本工具。
 function Invoke-JobsWebContainer([string]$Kind) {
-    $action=Select-JobsAction ($Kind+' 容器（默认取消）') ([ordered]@{install='安装容器';start='启动';stop='停止';status='查看状态';logs='查看日志';remove='删除容器'})
+    $action=Select-JobsAction ($Kind+' 容器') ([ordered]@{install='安装容器';start='启动';stop='停止';status='查看状态';logs='查看日志';remove='删除容器'})
     if(-not $action){return}
     $docker=Require-JobsDocker -Acquire:($action -in @('install','start'))
     if($Kind -eq 'PhpApache'){$name='jobs-sh-php-apache';$image='php:8.4-apache';$containerRoot='/var/www/html';$port=8082;$containerPort=80;$source='https://hub.docker.com/_/php'}else{$name='jobs-sh-tomcat';$image='tomcat:10.1-jdk21-temurin';$containerRoot='/usr/local/tomcat/webapps';$port=8083;$containerPort=8080;$source='https://hub.docker.com/_/tomcat'}
@@ -1226,7 +1235,7 @@ function Ensure-JobsYouGet {
 
 # 先选动作；只有已选下载或模块安装流程才准备当前 Python 必需依赖。
 function Invoke-JobsVideo {
-    $action=Select-JobsAction '视频工具（默认取消）' ([ordered]@{download='下载已授权媒体';install='安装 / 升级 you-get'})
+    $action=Select-JobsAction '视频工具' ([ordered]@{download='下载已授权媒体';install='安装 / 升级 you-get'})
     if(-not $action){return}
     $python=Require-JobsCommand 'python.exe' -Package 'Python.Python.3.13'
     if($action -ceq 'install'){Confirm-JobsChange 'pip --user 安装或升级 you-get';Ensure-JobsYouGet $python -Upgrade;return}
@@ -1241,7 +1250,7 @@ function Invoke-JobsVideo {
 # 可枚举动作和来源均用键盘选择，返回保留父菜单查询。
 function Invoke-JobsGem {
     $state=@{};while($true){
-    $action=Select-JobsAction 'RubyGems（默认取消）' ([ordered]@{status='只读检查';source='配置软件源';update='升级 RubyGems 和 Gem';cleanup='清理旧 Gem'}) -State $state
+    $action=Select-JobsAction 'RubyGems' ([ordered]@{status='只读检查';source='配置软件源';update='升级 RubyGems 和 Gem';cleanup='清理旧 Gem'}) -State $state
     if(-not $action){return}
     if($action -ceq 'source'){
         try{$choice=Select-JobsAction '选择 Gem 软件源' ([ordered]@{official='官方源';china='Ruby China'}) -Child}catch [OperationCanceledException]{if($_.Exception.Data['JobsPickerAction'] -ceq 'back'){continue};throw}
@@ -1272,7 +1281,7 @@ function Invoke-JobsRuby {
     param([switch]$Required)
     $state=@{}
     while($true){
-        $action=Select-JobsAction 'RubyInstaller（默认取消）' ([ordered]@{install='选择并安装 RubyInstaller 版本'}) -State $state
+        $action=Select-JobsAction 'RubyInstaller' ([ordered]@{install='选择并安装 RubyInstaller 版本'}) -State $state
         if(-not $action){if($Required){throw (New-Object OperationCanceledException('必要 Ruby 版本选择已取消，未继续 Gem 写操作。'))};return}
         $winget=Get-JobsRequiredWinget
         $result=Invoke-JobsFzfProcess $winget @('search','RubyInstaller','--source','winget') -Probe
@@ -1299,7 +1308,7 @@ function Invoke-JobsAppendProtected {
 function Invoke-JobsExtensions {
     $key='HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced';$current=Get-ItemProperty -LiteralPath $key -Name HideFileExt
     Write-JobsLog "当前 HideFileExt：$($current.HideFileExt)；Windows 按当前用户全局控制扩展名显示，没有 Finder 的逐文件开关。"
-    $mode=Select-JobsAction '资源管理器扩展名（默认取消）' ([ordered]@{hide='隐藏已知扩展名';show='显示已知扩展名'});if(-not $mode){return}
+    $mode=Select-JobsAction '资源管理器扩展名' ([ordered]@{hide='隐藏已知扩展名';show='显示已知扩展名'});if(-not $mode){return}
     Confirm-JobsChange "设置当前用户资源管理器扩展名显示 $mode（范围为全部文件夹；保留真实文件名）"
     $state=Get-JobsShState 'Explorer';@{HideFileExt=$current.HideFileExt}|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $state ('extensions-'+[DateTime]::Now.ToString('yyyyMMddHHmmss')+'.json')) -Encoding UTF8
     $value=1;if($mode -eq 'show'){$value=0};Set-ItemProperty -LiteralPath $key -Name HideFileExt -Value $value
@@ -1307,7 +1316,7 @@ function Invoke-JobsExtensions {
 }
 # 检查不修复；已选安装或打开在当前流程等待并验证实际 Linux 引擎。
 function Invoke-JobsDockerSetup {
-    $action=Select-JobsAction 'Docker Desktop（默认取消）' ([ordered]@{check='只读检查 CLI 与引擎';install='安装 / 升级并验证';open='打开并等待引擎'})
+    $action=Select-JobsAction 'Docker Desktop' ([ordered]@{check='只读检查 CLI 与引擎';install='安装 / 升级并验证';open='打开并等待引擎'})
     if(-not $action){return}
     switch($action){
         'install'{$null=Install-JobsWinget 'Docker.DockerDesktop';$docker=Require-JobsCommand 'docker.exe';Wait-JobsDockerReady $docker}
@@ -1319,7 +1328,8 @@ function Invoke-JobsDockerSetup {
 function Invoke-JobsShTool([string]$Tool,[switch]$Check) {
     $script:JobsLog=$null
     $summary=@{'MySQL'='安装/管理专属 MySQL8.4 Docker容器；只回环3306，数据卷持久保留。';'MySQLConfig'='隔离验证并备份应用 MySQL配置，按原服务状态重启；失败恢复。';'MySQLReset'='保留旧容器与数据，另建全新空密码 MySQL，仅供本机测试并实连验证。';'MySQLRemove'='卸载本工具MySQL容器，默认保留数据；独立二次确认才删除明确数据卷。';'GoProject'='可选安装Go，创建新的Gin工程；依赖下载、测试、运行分别确认。';'HEIC2Jpg'='可选安装ImageMagick，将第一层HEIC转到JPEG目录，保留原图和既有目标。';'Java'='检查/安装Java；备份后配置或精确恢复当前用户JAVA_HOME和Path。';'PhpApache'='安装/管理PHP与Apache官方容器；只读挂载网站目录，回环8082。';'Tomcat'='安装/管理Tomcat官方容器；复制部署文件到持久卷，回环8083，保留源文件。';'VideoDownload'='安装you-get或下载本人有权使用的网页视频至所选目录，显示脱敏来源。';'Gem'='检查RubyGems，选择备份修改软件源、升级或清理旧Gem。';'Ruby'='从winget目录选择明确RubyInstaller版本并安装/升级，不覆盖未知管理器。';'AppendProtected'='备份后向选定普通UTF-8文件追加一行，权限不足停止，不自动提权。';'FileExtensions'='经明确确认设置当前用户全部Explorer窗口扩展名显示，保留真实文件名。';'Docker'='检查CLI与引擎、可选安装/升级并打开Docker Desktop，不自动修改WSL/系统功能。'}
-    Write-JobsEnterChoiceText ("Jobs Windows｜$Tool`n用途与影响："+$summary[$Tool]+"`n确认后显示实际日志位置；Ctrl+C 取消，危险变更精确 YES。") -ForegroundColor Green
+    $jobsMenuIntro = ("Jobs Windows｜$Tool`n用途与影响："+$summary[$Tool]+"`n确认后显示实际日志位置；Ctrl+C 取消，危险变更精确 YES。")
+    Write-JobsEnterChoiceText $jobsMenuIntro -ForegroundColor Green
     if($Check){
         $dependencies=@{MySQL=@('docker.exe');MySQLConfig=@('docker.exe');MySQLReset=@('docker.exe');MySQLRemove=@('docker.exe');GoProject=@('go.exe');HEIC2Jpg=@('magick.exe');Java=@('java.exe','javac.exe');PhpApache=@('docker.exe');Tomcat=@('docker.exe');VideoDownload=@('python.exe');Gem=@('ruby.exe','gem.cmd');Ruby=@('winget.exe');Docker=@('docker.exe')}
         Write-JobsEnterChoiceText '只读检查：入口与模块加载成功；只查询命令是否存在，不启动或写业务文件。'
